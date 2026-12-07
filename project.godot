@@ -20,6 +20,10 @@ config/icon="res://Assets/2D/icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Board=""
+
 [input]
 
 RollDice={

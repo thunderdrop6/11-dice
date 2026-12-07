@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bv5xeu1u5dq3i"]
 
+[ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/Dice.gd" id="1_ely04"]
 [ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/D6Texture.png" id="1_owhaq"]
 [ext_resource type="ArrayMesh" uid="uid://gbvqkl4ffdwr" path="res://Assets/3D/Dice.obj" id="2_ely04"]
 
@@ -10,11 +11,49 @@ size = Vector3(0.35, 0.35, 0.35)
 albedo_texture = ExtResource("1_owhaq")
 
 [node name="D6" type="RigidBody3D" unique_id=1549339551]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("1_ely04")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=310718182]
 shape = SubResource("BoxShape3D_q5eyi")
 
+[node name="StillTime" type="Timer" parent="CollisionShape3D" unique_id=196587743]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="1" type="RayCast3D" parent="CollisionShape3D" unique_id=646216729]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+target_position = Vector3(0, -0.25, 0)
+
+[node name="2" type="RayCast3D" parent="CollisionShape3D" unique_id=80753136]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+target_position = Vector3(0, 0, 0.25)
+
+[node name="3" type="RayCast3D" parent="CollisionShape3D" unique_id=1787037903]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+target_position = Vector3(0, 0.25, 0)
+
+[node name="4" type="RayCast3D" parent="CollisionShape3D" unique_id=1157425738]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+target_position = Vector3(-0.25, 0, 0)
+
+[node name="5" type="RayCast3D" parent="CollisionShape3D" unique_id=704065950]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+target_position = Vector3(0.25, 0, 0)
+
+[node name="6" type="RayCast3D" parent="CollisionShape3D" unique_id=417657012]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+target_position = Vector3(0, 0, -0.25)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
-transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0, 0)
+transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0, 0.175, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_s33h4")
 mesh = ExtResource("2_ely04")
+
+[connection signal="timeout" from="CollisionShape3D/StillTime" to="." method="_on_still_time_timeout"]

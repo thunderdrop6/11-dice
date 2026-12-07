@@ -32,7 +32,8 @@ light_specular = 0.208
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
 
-[node name="Board" type="StaticBody3D" parent="." unique_id=717647274]
+[node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0)
 script = ExtResource("1_jjgbg")
 
