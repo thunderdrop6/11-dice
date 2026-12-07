@@ -19,37 +19,38 @@ shape = SubResource("BoxShape3D_q5eyi")
 
 [node name="StillTime" type="Timer" parent="CollisionShape3D" unique_id=196587743]
 unique_name_in_owner = true
+wait_time = 0.5
 one_shot = true
 
 [node name="1" type="RayCast3D" parent="CollisionShape3D" unique_id=646216729]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-target_position = Vector3(0, -0.25, 0)
+target_position = Vector3(0, -0.1, 0)
 
 [node name="2" type="RayCast3D" parent="CollisionShape3D" unique_id=80753136]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
-target_position = Vector3(0, 0, 0.25)
+target_position = Vector3(0, 0, 0.1)
 
 [node name="3" type="RayCast3D" parent="CollisionShape3D" unique_id=1787037903]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-target_position = Vector3(0, 0.25, 0)
+target_position = Vector3(0, 0.1, 0)
 
 [node name="4" type="RayCast3D" parent="CollisionShape3D" unique_id=1157425738]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
-target_position = Vector3(-0.25, 0, 0)
+target_position = Vector3(-0.1, 0, 0)
 
 [node name="5" type="RayCast3D" parent="CollisionShape3D" unique_id=704065950]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
-target_position = Vector3(0.25, 0, 0)
+target_position = Vector3(0.1, 0, 0)
 
 [node name="6" type="RayCast3D" parent="CollisionShape3D" unique_id=417657012]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
-target_position = Vector3(0, 0, -0.25)
+target_position = Vector3(0, 0, -0.1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
 transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0, 0.175, 0, 0, 0)

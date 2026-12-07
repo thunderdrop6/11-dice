@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://bvtwff5ri555p" path="res://Assets/2D/Board.png" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/HandWithDicePlaceHolder.png" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Scenes/score.gd" id="4_jjvhh"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -44,6 +45,24 @@ shape = SubResource("BoxShape3D_g4v7s")
 material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
+[node name="Walls" type="StaticBody3D" parent="Board" unique_id=2075431874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Board/Walls" unique_id=29483746]
+transform = Transform3D(7.642741e-15, 0.99999994, 1.7484554e-07, -0.99999994, -6.6010667e-15, -1.7484555e-07, -1.7484554e-07, -1.7484557e-07, 1, -2.63724, 2.2460992, 3.9272047e-07)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Board/Walls" unique_id=1011324516]
+transform = Transform3D(7.642741e-15, 0.99999994, 1.7484554e-07, -0.99999994, -6.6010667e-15, -1.7484555e-07, -1.7484554e-07, -1.7484557e-07, 1, 2.646969, 2.2460992, 3.9272047e-07)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Board/Walls" unique_id=2085874591]
+transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864689, 2.2460988, 2.642105)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Board/Walls" unique_id=2096084941]
+transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864458, 2.2460997, -2.6421041)
+shape = SubResource("BoxShape3D_g4v7s")
+
 [node name="UI" type="Marker3D" parent="." unique_id=1488794454]
 transform = Transform3D(0.4, 0, 0, 0, 0.17069161, 0.36175182, 0, -0.36175182, 0.17069161, 2.6622362, 1.5204476, 0.48234022)
 
@@ -51,3 +70,9 @@ transform = Transform3D(0.4, 0, 0, 0, 0.17069161, 0.36175182, 0, -0.36175182, 0.
 unique_name_in_owner = true
 visible = false
 texture = ExtResource("2_bo1nx")
+
+[node name="Score" type="Label3D" parent="." unique_id=1020491026]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, -0.06359887, 0.27218485, -0.84450126)
+text = "0000"
+font_size = 64
+script = ExtResource("4_jjvhh")

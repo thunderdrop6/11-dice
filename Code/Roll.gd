@@ -4,7 +4,7 @@ const D6 = preload("res://Scenes/Dice/D6.tscn")
 
 @onready var hand: Sprite3D = %Hand
 
-@export var Strength = 3
+@export var Strength = 4
 @export var CanRoll = true
 
 var Direction: Vector2 = Vector2.ZERO
@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_released("RollDice"):
 		hand.visible = false
 		Direction = (get_viewport().get_mouse_position() - Direction).normalized()
-		Roll(Direction, 1)
+		Roll(Direction, 3)
 
 
 func Roll(ThrowDirection: Vector2, D6Amount: int):
@@ -26,5 +26,9 @@ func Roll(ThrowDirection: Vector2, D6Amount: int):
 			var Dice6 = D6.instantiate()
 			add_child(Dice6)
 			Dice6.global_position = Vector3(0,2,0)
-			Dice6.linear_velocity = Vector3(ThrowDirection.x, 0, ThrowDirection.y) * Strength
+			var ThrowX = (ThrowDirection.x * randf_range(0.5,2)) + randf_range(-1,1)
+			var ThrowY = (ThrowDirection.y * randf_range(0.5,2)) + randf_range(-1,1)
+			Dice6.linear_velocity = Vector3(ThrowX, 0, ThrowY) * Strength
 			Dice6.rotation = Vector3(randf_range(-360, 360), randf_range(-360, 360), randf_range(-360, 360))
+			var RS = 10
+			Dice6.angular_velocity = Vector3(randf_range(-RS, RS), randf_range(-RS, RS), randf_range(-RS, RS))
