@@ -29,6 +29,7 @@ transform = Transform3D(0.99331266, -0.007008948, -0.11524214, 0.1154551, 0.0603
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
 
 [node name="Board" type="StaticBody3D" parent="." unique_id=717647274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.093528, 1.788914)
 script = ExtResource("1_jjgbg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Board" unique_id=1763024756]
