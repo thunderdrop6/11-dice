@@ -23,7 +23,7 @@ size = Vector3(5, 0.5, 5)
 environment = SubResource("Environment_g4v7s")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1668135357]
-transform = Transform3D(0.9769346, -0.012963322, -0.21314484, 0.21353869, 0.0593069, 0.97513276, 0, -0.99815565, 0.060707133, -2.28112, 3.3697155, 0.62610984)
+transform = Transform3D(0.99331266, -0.007008948, -0.11524214, 0.1154551, 0.060301177, 0.99148077, 0, -0.99815565, 0.060707133, -2.28112, 3.3697155, 0.62610984)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
