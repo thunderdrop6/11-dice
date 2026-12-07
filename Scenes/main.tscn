@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
 
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
-[ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/HandWithDicePlaceHolder.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://bvtwff5ri555p" path="res://Assets/2D/Board.png" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/HandWithDicePlaceHolder.png" id="2_bo1nx"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
-background_color = Color(0.20861971, 0.27046093, 0.38567445, 1)
+background_color = Color(0.14278379, 0.16164404, 0.26020584, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(5, 0.5, 5)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06o8o"]
-albedo_color = Color(0.053482212, 0.16199434, 0.034600463, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
+albedo_texture = ExtResource("2_8gbba")
+uv1_scale = Vector3(0.9, 0.76, 0.8)
+uv1_offset = Vector3(0.13, -0.105, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-material = SubResource("StandardMaterial3D_06o8o")
 size = Vector3(5, 0.5, 5)
 
 [node name="Main" type="Node3D" unique_id=1702879784]
@@ -23,7 +25,9 @@ size = Vector3(5, 0.5, 5)
 environment = SubResource("Environment_g4v7s")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1668135357]
-transform = Transform3D(0.99331266, -0.007008948, -0.11524214, 0.1154551, 0.060301177, 0.99148077, 0, -0.99815565, 0.060707133, -2.28112, 3.3697155, 0.62610984)
+transform = Transform3D(0.77330124, -0.038490694, -0.63286936, 0.6340388, 0.04694492, 0.77187496, 2.3583677e-09, -0.99815565, 0.060707152, -2.077262, 2.9651778, 0.62610984)
+light_color = Color(0.98184496, 0.8823405, 0.87063783, 1)
+light_specular = 0.208
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
@@ -36,6 +40,7 @@ script = ExtResource("1_jjgbg")
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Board" unique_id=1847630290]
+material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="UI" type="Marker3D" parent="." unique_id=1488794454]

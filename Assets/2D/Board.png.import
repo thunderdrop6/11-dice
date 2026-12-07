@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdsymrejjm0ia"
-path.s3tc="res://.godot/imported/HandWithDicePlaceHolder.png-abd44dbfa7834fa298c4e6e1046b6357.s3tc.ctex"
+uid="uid://bvtwff5ri555p"
+path.s3tc="res://.godot/imported/Board.png-67014dd4684528c0a1df66b39e3dadf5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/HandWithDicePlaceHolder.png"
-dest_files=["res://.godot/imported/HandWithDicePlaceHolder.png-abd44dbfa7834fa298c4e6e1046b6357.s3tc.ctex"]
+source_file="res://Assets/2D/Board.png"
+dest_files=["res://.godot/imported/Board.png-67014dd4684528c0a1df66b39e3dadf5.s3tc.ctex"]
 
 [params]
 
