@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://bvtwff5ri555p" path="res://Assets/2D/Board.png" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/HandWithDicePlaceHolder.png" id="2_bo1nx"]
-[ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Scenes/score.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1

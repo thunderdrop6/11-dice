@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp1b6l08hdih6"
-path="res://.godot/imported/Blue star candy.png-b521eb0fc79a4d5b2116bb8639670953.ctex"
+path="res://.godot/imported/Blue star candy.png-5a2874a39e27bdcc1ac1f2fbb1f34784.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/2D/Blue star candy.png"
-dest_files=["res://.godot/imported/Blue star candy.png-b521eb0fc79a4d5b2116bb8639670953.ctex"]
+source_file="res://Assets/2D/Candies/Blue star candy.png"
+dest_files=["res://.godot/imported/Blue star candy.png-5a2874a39e27bdcc1ac1f2fbb1f34784.ctex"]
 
 [params]
 
