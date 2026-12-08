@@ -12,6 +12,8 @@ extends RigidBody3D
 
 @export var Settled = false
 @export var NumberLanded = null
+@export var Hovering = false
+@export var Using = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,40 +25,46 @@ func _process(_delta: float) -> void:
 	if self.linear_velocity.is_zero_approx() and not Settled:
 		if still_time.is_stopped():
 			still_time.start()
+	
+	if Settled and Hovering and Input.is_action_just_pressed("RollDice"):
+		get_parent().Land(NumberLanded, not Using)
+		Using = not Using
 
 
 
 func _on_still_time_timeout() -> void:
 	if self.linear_velocity.is_zero_approx():
 		if  _1.is_colliding() and  _1.get_collider().is_in_group("Board"):
-			print(1)
 			NumberLanded = 1
 			freeze = true
 			Settled = true
 		elif  _2.is_colliding() and  _2.get_collider().is_in_group("Board"):
-			print(2)
 			NumberLanded = 2
 			freeze = true
 			Settled = true
 		elif  _3.is_colliding() and  _3.get_collider().is_in_group("Board"):
-			print(3)
 			NumberLanded = 3
 			freeze = true
 			Settled = true
 		elif  _4.is_colliding() and  _4.get_collider().is_in_group("Board"):
-			print(4)
 			NumberLanded = 4
 			freeze = true
 			Settled = true
 		elif  _5.is_colliding() and  _5.get_collider().is_in_group("Board"):
-			print(5)
 			NumberLanded = 5
 			freeze = true
 			Settled = true
 		elif  _6.is_colliding() and  _6.get_collider().is_in_group("Board"):
-			print(6)
 			NumberLanded = 6
 			freeze = true
 			Settled = true
 		else:
 			self.linear_velocity = Vector3(randf_range(-5,5), 2, randf_range(-5,5))
+
+
+func _on_mouse_entered() -> void:
+	Hovering = true
+
+
+func _on_mouse_exited() -> void:
+	Hovering = false

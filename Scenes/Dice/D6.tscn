@@ -57,4 +57,6 @@ transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0,
 material_override = SubResource("StandardMaterial3D_s33h4")
 mesh = ExtResource("2_ely04")
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="CollisionShape3D/StillTime" to="." method="_on_still_time_timeout"]

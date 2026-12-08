@@ -3,21 +3,24 @@ extends StaticBody3D
 const D6 = preload("res://Scenes/Dice/D6.tscn")
 
 @onready var hand: Sprite3D = %Hand
+@onready var score: Label3D = %Score
 
 @export var Strength = 4
 @export var CanRoll = true
+@export var D6S = 4
 
 var Direction: Vector2 = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
-	
-	if event.is_action_pressed("RollDice"):
-		hand.visible = true
-		Direction = get_viewport().get_mouse_position()
-	if event.is_action_released("RollDice"):
-		hand.visible = false
-		Direction = (get_viewport().get_mouse_position() - Direction).normalized()
-		Roll(Direction, 3)
+	if CanRoll:
+		if event.is_action_pressed("RollDice"):
+			hand.visible = true
+			Direction = get_viewport().get_mouse_position()
+		if event.is_action_released("RollDice"):
+			hand.visible = false
+			Direction = (get_viewport().get_mouse_position() - Direction).normalized()
+			Roll(Direction, D6S)
+			CanRoll = false
 
 
 func Roll(ThrowDirection: Vector2, D6Amount: int):
@@ -30,5 +33,7 @@ func Roll(ThrowDirection: Vector2, D6Amount: int):
 			var ThrowY = (ThrowDirection.y * randf_range(0.5,2)) + randf_range(-1,1)
 			Dice6.linear_velocity = Vector3(ThrowX, 0, ThrowY) * Strength
 			Dice6.rotation = Vector3(randf_range(-360, 360), randf_range(-360, 360), randf_range(-360, 360))
-			var RS = 10
-			Dice6.angular_velocity = Vector3(randf_range(-RS, RS), randf_range(-RS, RS), randf_range(-RS, RS))
+			Dice6.angular_velocity = Vector3(randf_range(-10, 10), randf_range(-10, 10), randf_range(-10, 10))
+
+func Land(Rolled : int, Adding : bool):
+	score.AddDice(Rolled, Adding)

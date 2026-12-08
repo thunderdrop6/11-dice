@@ -1,8 +1,18 @@
 extends Label3D
 
 @export var DiceActive = []
-@export var TotalDice = 3
+@export var Score = 0
 
-func DiceSettle(Position : int, Roll : int, Sides : int):
-	DiceActive.append(str(Position) + "," + str(Roll) + "," + str(Sides))
-	print(DiceActive)
+func AddDice(roll : int, Adding : bool):
+	if Adding:
+		DiceActive.append(roll)
+		text = "".join(DiceActive)
+	else:
+		DiceActive.erase(roll)
+		text = "".join(DiceActive)
+
+func _process(_delta: float) -> void:
+	if DiceActive.size() > 2 and Input.is_action_just_pressed("Score"):
+		for I in DiceActive.size():
+			Score += DiceActive[I]
+		print(Score)
