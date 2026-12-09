@@ -9,6 +9,8 @@ const D6 = preload("res://Scenes/Dice/D6.tscn")
 @export var CanRoll = true
 @export var D6S = 4
 
+var RoundNum = 0
+
 var Direction: Vector2 = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
@@ -37,3 +39,11 @@ func Roll(ThrowDirection: Vector2, D6Amount: int):
 
 func Land(Rolled : int, Adding : bool):
 	score.AddDice(Rolled, Adding)
+
+func NewRound():
+	RoundNum += 1
+	for I in get_child_count():
+		if get_child(I).is_in_group("Dice"):
+			get_child(I).queue_free()
+	
+	CanRoll = true
