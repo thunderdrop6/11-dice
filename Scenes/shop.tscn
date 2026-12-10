@@ -23,4 +23,18 @@ texture_hover = ExtResource("2_io27d")
 texture_disabled = ExtResource("2_io27d")
 texture_focused = ExtResource("2_io27d")
 
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1546557303]
+layout_mode = 0
+offset_left = 174.00002
+offset_top = 4.000004
+offset_right = 2222.0
+offset_bottom = 2052.0
+scale = Vector2(0.1, 0.1)
+texture_normal = ExtResource("2_io27d")
+texture_pressed = ExtResource("2_io27d")
+texture_hover = ExtResource("2_io27d")
+texture_disabled = ExtResource("2_io27d")
+texture_focused = ExtResource("2_io27d")
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_pressed"]
