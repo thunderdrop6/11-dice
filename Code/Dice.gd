@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 			still_time.start()
 	
 	if Settled and Hovering and Input.is_action_just_pressed("RollDice"):
-		get_parent().Land(NumberLanded, not Using)
+		get_parent().Land(NumberLanded, not Using, self)
 		Using = not Using
 
 

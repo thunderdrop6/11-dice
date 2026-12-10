@@ -37,8 +37,8 @@ func Roll(ThrowDirection: Vector2, D6Amount: int):
 			Dice6.rotation = Vector3(randf_range(-360, 360), randf_range(-360, 360), randf_range(-360, 360))
 			Dice6.angular_velocity = Vector3(randf_range(-10, 10), randf_range(-10, 10), randf_range(-10, 10))
 
-func Land(Rolled : int, Adding : bool):
-	score.AddDice(Rolled, Adding)
+func Land(Rolled : int, Adding : bool, Dice : Object):
+	score.AddDice(Rolled, Adding, Dice)
 
 func NewRound():
 	RoundNum += 1
