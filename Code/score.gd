@@ -17,10 +17,19 @@ func AddDice(roll : int, Adding : bool):
 func _process(_delta: float) -> void:
 	if DiceActive.size() > 1 and Input.is_action_just_pressed("Score"):
 		for A in DiceActive.size():
-			Score += DiceActive[A]
+			var DA = DiceActive[A]
+			Score += DA
+			if DiceActive.has(DA + 1) and DiceActive.has(DA + 2):
+				#In Order
+				Score += ((DA * (DA + 1) * (DA + 2)) * 2) * 10
 			for B in range(A + 1, DiceActive.size()):
-				if DiceActive[A] == DiceActive[B]:
-					Score += DiceActive[A] * DiceActive[B]
+				if DA == DiceActive[B]:
+					#Pair
+					Score += (DA * DiceActive[B]) * 10
+				if (DA + DiceActive[B]) % 11 == 0:
+					Score += ((DA + DiceActive[B]) * (DA + DiceActive[B])) * 5
+					#Multiple Of 11
+					print("11's")
 		value.text = str(Score)
 		
 		DiceActive = []
