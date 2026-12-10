@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8u7gsipefb37"]
 
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
+[ext_resource type="Texture2D" uid="uid://cl754kl3nf3sa" path="res://Assets/2D/Placeholderbackground.JPG" id="2_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
 
 [node name="Shop" type="Control" unique_id=597179133]
@@ -11,6 +12,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2shtd")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1246528069]
+position = Vector2(614, 340)
+scale = Vector2(0.2840712, 0.21614584)
+texture = ExtResource("2_fdj0q")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=113582128]
 layout_mode = 0
@@ -36,5 +42,51 @@ texture_hover = ExtResource("2_io27d")
 texture_disabled = ExtResource("2_io27d")
 texture_focused = ExtResource("2_io27d")
 
+[node name="Label" type="Label" parent="." unique_id=1688595725]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.017
+anchor_bottom = 0.120000005
+offset_left = 260.0
+offset_top = 118.0
+offset_right = 280.416
+offset_bottom = 63.239998
+text = "+$"
+
+[node name="Label2" type="Label" parent="." unique_id=1108095485]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.017
+anchor_bottom = 0.120000005
+offset_left = 84.0
+offset_top = 113.0
+offset_right = 104.416
+offset_bottom = 58.239998
+text = "-$"
+
+[node name="money" type="Label" parent="." unique_id=191382012]
+unique_name_in_owner = true
+modulate = Color(0, 0.89668065, 0.4114976, 1)
+layout_mode = 0
+offset_left = 456.0
+offset_top = 33.0
+offset_right = 613.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1782185200]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 686.0
+offset_top = 21.0
+offset_right = 2734.0
+offset_bottom = 2069.0
+scale = Vector2(0.28764147, 0.28764147)
+texture_normal = ExtResource("2_io27d")
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
