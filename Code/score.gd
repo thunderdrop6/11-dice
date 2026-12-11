@@ -24,6 +24,8 @@ func _process(_delta: float) -> void:
 		for A in DiceActive.size():
 			if BDiceActive.get(A).is_in_group("D6"):
 				board.D6S -= 1
+			if BDiceActive.get(A).is_in_group("D4"):
+				board.D4S -= 1
 			var DA = DiceActive[A]
 			Score += DA
 			if DiceActive.has(DA + 1) and DiceActive.has(DA + 2):
@@ -43,7 +45,7 @@ func _process(_delta: float) -> void:
 		text = ""
 		board.NewRound()
 	
-	if board.D6S == 0 and Input.is_action_just_pressed("Score"):
+	if board.D4S + board.D6S == 0 and Input.is_action_just_pressed("Score"):
 		Money += round(Score / 100)
 		Score = 0
 		value.text = ""

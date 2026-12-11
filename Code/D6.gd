@@ -59,7 +59,7 @@ func _on_still_time_timeout() -> void:
 			freeze = true
 			Settled = true
 		else:
-			self.linear_velocity = Vector3(randf_range(-5,5), 2, randf_range(-5,5))
+			self.linear_velocity = Vector3(randf_range(-5,5), 4, randf_range(-5,5))
 
 
 func _on_mouse_entered() -> void:

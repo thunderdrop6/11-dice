@@ -1,13 +1,15 @@
 extends StaticBody3D
 
 const D6 = preload("res://Scenes/Dice/D6.tscn")
+const D4 = preload("res://Scenes/Dice/D4.tscn")
 
 @onready var hand: Sprite3D = %Hand
 @onready var score: Label3D = %Score
 
 @export var Strength = 4
 @export var CanRoll = true
-@export var D6S = 5
+@export var D6S = 4
+@export var D4S = 4
 
 var RoundNum = 0
 
@@ -21,21 +23,28 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_released("RollDice"):
 			hand.visible = false
 			Direction = (get_viewport().get_mouse_position() - Direction).normalized()
-			Roll(Direction, D6S)
+			Roll(Direction, D6S, D4S)
 			CanRoll = false
 
 
-func Roll(ThrowDirection: Vector2, D6Amount: int):
+func Roll(ThrowDirection: Vector2, D4Amount: int, D6Amount: int):
 	if CanRoll:
+		for i in D4Amount:
+			var Dice4 = D4.instantiate()
+			RollDice(Dice4, ThrowDirection)
 		for i in D6Amount:
 			var Dice6 = D6.instantiate()
-			add_child(Dice6)
-			Dice6.global_position = Vector3(0,2,0)
-			var ThrowX = (ThrowDirection.x * randf_range(0.5,2)) + randf_range(-1,1)
-			var ThrowY = (ThrowDirection.y * randf_range(0.5,2)) + randf_range(-1,1)
-			Dice6.linear_velocity = Vector3(ThrowX, 0, ThrowY) * Strength
-			Dice6.rotation = Vector3(randf_range(-360, 360), randf_range(-360, 360), randf_range(-360, 360))
-			Dice6.angular_velocity = Vector3(randf_range(-10, 10), randf_range(-10, 10), randf_range(-10, 10))
+			RollDice(Dice6, ThrowDirection)
+		
+
+func RollDice(DiceRolled: Object, ThrowDirection: Vector2):
+	add_child(DiceRolled)
+	DiceRolled.global_position = Vector3(0,2,0)
+	var ThrowX = (ThrowDirection.x * randf_range(0.5,2)) + randf_range(-1,1)
+	var ThrowY = (ThrowDirection.y * randf_range(0.5,2)) + randf_range(-1,1)
+	DiceRolled.linear_velocity = Vector3(ThrowX, 0, ThrowY) * Strength
+	DiceRolled.rotation = Vector3(randf_range(-360, 360), randf_range(-360, 360), randf_range(-360, 360))
+	DiceRolled.angular_velocity = Vector3(randf_range(-10, 10), randf_range(-10, 10), randf_range(-10, 10))
 
 func Land(Rolled : int, Adding : bool, Dice : Object):
 	score.AddDice(Rolled, Adding, Dice)
@@ -49,4 +58,5 @@ func NewRound():
 	CanRoll = true
 
 func NewGame():
-	D6S = 5
+	D6S = 4
+	D4S = 4

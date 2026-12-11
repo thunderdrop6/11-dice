@@ -17,7 +17,7 @@ point_count = 3
 [sub_resource type="Gradient" id="Gradient_ely04"]
 colors = PackedColorArray(1, 1, 1, 0.36078432, 1, 1, 1, 0)
 
-[node name="D6" type="RigidBody3D" unique_id=1549339551 groups=["D6", "Dice"]]
+[node name="D6" type="RigidBody3D" unique_id=1549339551 groups=["D4", "Dice"]]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 script = ExtResource("1_ely04")
 
