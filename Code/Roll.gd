@@ -8,12 +8,20 @@ const D4 = preload("res://Scenes/Dice/D4.tscn")
 
 @export var Strength = 4
 @export var CanRoll = true
-@export var D6S = 4
-@export var D4S = 4
+
+@export var MaxD6 = 3
+@export var MaxD4 = 3
+
+@export var D6S = 0
+@export var D4S = 0
 
 var RoundNum = 0
 
 var Direction: Vector2 = Vector2.ZERO
+
+func _ready() -> void:
+	D6S = MaxD6
+	D4S = MaxD4
 
 func _input(event: InputEvent) -> void:
 	if CanRoll:
@@ -58,5 +66,5 @@ func NewRound():
 	CanRoll = true
 
 func NewGame():
-	D6S = 4
-	D4S = 4
+	D6S = MaxD6
+	D4S = MaxD4

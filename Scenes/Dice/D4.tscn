@@ -7,6 +7,7 @@
 points = PackedVector3Array(0, -0.65, -1, -0.8660254, -0.65, 0.5, 0, 0.65, -9.787083e-05, 0.8660254, -0.65, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3crg"]
+albedo_color = Color(0.7912068, 0.8783056, 0.63774693, 1)
 albedo_texture = ExtResource("1_31o48")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_67ub7"]

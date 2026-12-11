@@ -34,25 +34,31 @@ light_color = Color(0.98184496, 0.8823405, 0.87063783, 1)
 light_energy = 0.72
 light_specular = 0.208
 
-[node name="SpotLight3D" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
+[node name="ColoredLights" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
 transform = Transform3D(0.40033126, -0.40042, 0.8242565, -0.052630905, 0.8879478, 0.45692316, -0.91485786, -0.22630197, 0.3343988, 3.2867765, 2.947109, 1.8536143)
 light_color = Color(0.18860912, 0.58999324, 0.87071437, 1)
 light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment" unique_id=605448142]
-transform = Transform3D(0.062369283, -0.83840424, -0.54146886, 0.48979622, -0.44698998, 0.7485317, -0.8696032, -0.31189474, 0.38276878, -3.1712656, 2.2802377, 0.4829334)
+[node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment/ColoredLights" unique_id=605448142]
+transform = Transform3D(0.7947532, -0.026774585, -0.6063417, 0.6067324, 0.00939247, 0.7948506, -0.015586734, -0.9995974, 0.023709655, -2.2379508, 2.0771618, -5.753852)
 light_color = Color(0.88150513, 0.23961481, 0.3974449, 1)
 light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment" unique_id=1701743959]
-transform = Transform3D(-0.07632887, -0.95300996, -0.29316527, -0.4458895, -0.23036003, 0.8649375, -0.89182764, 0.19673902, -0.40735403, -0.58497286, 2.2802377, -1.5186797)
+[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment/ColoredLights" unique_id=1701743959]
+transform = Transform3D(0.8088062, -0.5493838, 0.20978531, -0.1635406, 0.13253416, 0.97759354, -0.56487787, -0.8249921, 0.017347857, 2.703293, 2.2296486, -5.481023)
 light_color = Color(0.53534615, 0.26014692, 0.5449411, 1)
 light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
-transform = Transform3D(-0.5312391, -0.8337858, -0.15028751, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.3986016, -0.84296095, 3.6834853, 3.271708)
-light_color = Color(0.7750634, 0.7750634, 0.7750634, 1)
-light_energy = 1.191
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, -0.84296095, 4.7172337, 4.1838946)
+light_color = Color(0.9259463, 0.7088804, 0.44116265, 1)
+light_energy = 8.349
 shadow_enabled = true
 spot_range = 7.0607853
 

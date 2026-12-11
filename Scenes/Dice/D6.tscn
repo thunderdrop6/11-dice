@@ -8,6 +8,7 @@
 size = Vector3(0.35, 0.35, 0.35)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s33h4"]
+albedo_color = Color(1, 0.95660406, 0.87009454, 1)
 albedo_texture = ExtResource("1_owhaq")
 
 [sub_resource type="Curve" id="Curve_l5l4h"]
