@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bv5xeu1u5dq3i"]
 
-[ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/Dice.gd" id="1_ely04"]
+[ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/D6.gd" id="1_ely04"]
 [ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/D6Texture.png" id="1_owhaq"]
 [ext_resource type="ArrayMesh" uid="uid://gbvqkl4ffdwr" path="res://Assets/3D/Dice.obj" id="2_ely04"]
 
@@ -10,7 +10,7 @@ size = Vector3(0.35, 0.35, 0.35)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s33h4"]
 albedo_texture = ExtResource("1_owhaq")
 
-[node name="D6" type="RigidBody3D" unique_id=1549339551 groups=["Dice"]]
+[node name="D6" type="RigidBody3D" unique_id=1549339551 groups=["D6", "Dice"]]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 script = ExtResource("1_ely04")
 

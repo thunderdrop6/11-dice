@@ -7,7 +7,7 @@ const D6 = preload("res://Scenes/Dice/D6.tscn")
 
 @export var Strength = 4
 @export var CanRoll = true
-@export var D6S = 4
+@export var D6S = 5
 
 var RoundNum = 0
 
@@ -47,3 +47,6 @@ func NewRound():
 			get_child(I).queue_free()
 	
 	CanRoll = true
+
+func NewGame():
+	D6S = 5

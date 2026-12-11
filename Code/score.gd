@@ -2,10 +2,12 @@ extends Label3D
 
 @onready var board: StaticBody3D = %Board
 @onready var value: Label3D = %Value
+@onready var cash: Label3D = %Cash
 
 @export var DiceActive = []
 @export var BDiceActive = []
 @export var Score = 0
+@export var Money = 0
 
 func AddDice(roll : int, Adding : bool, Dice : Object):
 	if Adding:
@@ -18,8 +20,10 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 		text = "".join(DiceActive)
 
 func _process(_delta: float) -> void:
-	if DiceActive.size() > 1 and Input.is_action_just_pressed("Score"):
+	if DiceActive.size() > 0 and Input.is_action_just_pressed("Score"):
 		for A in DiceActive.size():
+			if BDiceActive.get(A).is_in_group("D6"):
+				board.D6S -= 1
 			var DA = DiceActive[A]
 			Score += DA
 			if DiceActive.has(DA + 1) and DiceActive.has(DA + 2):
@@ -32,10 +36,16 @@ func _process(_delta: float) -> void:
 				if (DA + DiceActive[B]) % 11 == 0:
 					Score += ((DA + DiceActive[B]) * (DA + DiceActive[B])) * 5
 					#Multiple Of 11
-					print("11's")
 		value.text = str(Score)
 		
 		DiceActive = []
 		BDiceActive = []
 		text = ""
 		board.NewRound()
+	
+	if board.D6S == 0 and Input.is_action_just_pressed("Score"):
+		Money += round(Score / 100)
+		Score = 0
+		value.text = ""
+		cash.text = "$" + str(Money)
+		board.NewGame()
