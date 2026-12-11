@@ -10,6 +10,13 @@ size = Vector3(0.35, 0.35, 0.35)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s33h4"]
 albedo_texture = ExtResource("1_owhaq")
 
+[sub_resource type="Curve" id="Curve_l5l4h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ely04"]
+colors = PackedColorArray(1, 1, 1, 0.36078432, 1, 1, 1, 0)
+
 [node name="D6" type="RigidBody3D" unique_id=1549339551 groups=["D6", "Dice"]]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 script = ExtResource("1_ely04")
@@ -56,6 +63,14 @@ target_position = Vector3(0, 0, -0.1)
 transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0, 0.175, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_s33h4")
 mesh = ExtResource("2_ely04")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1628210312]
+custom_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 0.8, 0.8)
+lifetime = 0.5
+width = 0.4
+width_curve = SubResource("Curve_l5l4h")
+color = Color(1, 1, 1, 0.21960784)
+color_gradient = SubResource("Gradient_ely04")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

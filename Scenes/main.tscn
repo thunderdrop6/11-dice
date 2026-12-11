@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
 
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
-[ext_resource type="Texture2D" uid="uid://bvtwff5ri555p" path="res://Assets/2D/Board.png" id="2_8gbba"]
 [ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/HandWithDicePlaceHolder.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/Felt.png" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/Boarder.png" id="4_kry3j"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
 background_color = Color(0.14278379, 0.16164404, 0.26020584, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(5, 0.5, 5)
+size = Vector3(20, 0.5, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
-albedo_texture = ExtResource("2_8gbba")
+albedo_color = Color(0.24830389, 0.13118804, 0.07197117, 1)
 uv1_scale = Vector3(0.9, 0.76, 0.8)
 uv1_offset = Vector3(0.13, -0.105, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-size = Vector3(5, 0.5, 5)
+size = Vector3(20, 0.5, 10)
 
 [node name="Main" type="Node3D" unique_id=1702879784]
 
@@ -26,9 +27,27 @@ size = Vector3(5, 0.5, 5)
 environment = SubResource("Environment_g4v7s")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1668135357]
-transform = Transform3D(0.77330124, -0.038490694, -0.63286936, 0.6340388, 0.04694492, 0.77187496, 2.3583677e-09, -0.99815565, 0.060707152, -2.077262, 2.9651778, 0.62610984)
+transform = Transform3D(0.77330124, -0.038490694, -0.63286936, 0.6340388, 0.04694492, 0.77187496, 2.3583677e-09, -0.99815565, 0.060707152, -5.9880896, 7.4417777, 0.62610984)
 light_color = Color(0.98184496, 0.8823405, 0.87063783, 1)
+light_energy = 0.72
 light_specular = 0.208
+
+[node name="SpotLight3D" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
+transform = Transform3D(0.40033126, -0.40042, 0.8242565, -0.052630905, 0.8879478, 0.45692316, -0.91485786, -0.22630198, 0.33439878, 3.9408612, 3.1155908, 1.8536143)
+light_color = Color(0.6111875, 0.78009707, 0.93893254, 1)
+light_energy = 4.369
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment" unique_id=605448142]
+transform = Transform3D(0.062369283, -0.83840424, -0.54146886, 0.48979622, -0.44698998, 0.7485317, -0.8696032, -0.31189474, 0.38276878, -3.1712656, 2.2802377, 0.4829334)
+light_color = Color(0.872263, 0.56595176, 0.6273883, 1)
+light_energy = 4.369
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028751, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.3986016, -0.84296095, 3.6834853, 3.271708)
+light_color = Color(0.7273822, 0.64365864, 0.646342, 1)
+light_energy = 1.983
+shadow_enabled = true
+spot_range = 7.0607853
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
@@ -45,29 +64,52 @@ shape = SubResource("BoxShape3D_g4v7s")
 material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
+[node name="Felt" type="Sprite3D" parent="Board" unique_id=449767172]
+transform = Transform3D(0.14, 0, 0, 0, -6.1195937e-09, -0.14, 0, 0.14, -6.1195937e-09, -0.010581365, 0.2815753, -0.47276044)
+sorting_offset = -1.0
+modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
+shaded = true
+texture = ExtResource("2_kry3j")
+
 [node name="Walls" type="StaticBody3D" parent="Board" unique_id=2075431874]
+transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Board/Walls" unique_id=29483746]
-transform = Transform3D(7.642741e-15, 0.99999994, 1.7484554e-07, -0.99999994, -6.6010667e-15, -1.7484555e-07, -1.7484554e-07, -1.7484557e-07, 1, -2.63724, 2.2460992, 3.9272047e-07)
+transform = Transform3D(7.1054274e-15, 0.8660253, -0.49999982, -0.9999999, -8.7422784e-08, -1.5142069e-07, -1.7484555e-07, 0.49999982, 0.86602545, -2.2807114, 2.2460992, -0.1648069)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Board/Walls" unique_id=1011324516]
-transform = Transform3D(7.642741e-15, 0.99999994, 1.7484554e-07, -0.99999994, -6.6010667e-15, -1.7484555e-07, -1.7484554e-07, -1.7484557e-07, 1, 2.646969, 2.2460992, 3.9272047e-07)
+transform = Transform3D(7.1054274e-15, 0.8660252, 0.5000001, -0.9999999, 8.742276e-08, -1.5142068e-07, -1.7484555e-07, -0.5000001, 0.8660253, 1.84604, 2.2460992, -0.44096017)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Board/Walls" unique_id=2085874591]
-transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864689, 2.2460988, 2.642105)
+transform = Transform3D(-2.842171e-14, -0.86602545, 0.49999973, -0.9999999, 8.7422684e-08, 1.5142068e-07, -1.7484552e-07, -0.49999973, -0.86602545, 1.6697149, 2.246099, 1.6701921)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Board/Walls" unique_id=2096084941]
-transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864458, 2.2460997, -2.6421041)
+transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864458, 2.2460995, -1.7188867)
 shape = SubResource("BoxShape3D_g4v7s")
 
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Board/Walls" unique_id=1321228089]
+transform = Transform3D(0, -2.1855692e-07, 0.9999999, -0.9999999, 1.7484564e-07, 2.400285e-14, -1.7484564e-07, -0.9999999, -2.1855692e-07, 0.004864458, 2.2460988, 2.6211197)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Board/Walls" unique_id=1155149810]
+transform = Transform3D(2.842171e-14, 0.8660252, 0.5000001, -0.9999999, 8.7422755e-08, -1.5142066e-07, -1.7484552e-07, -0.5000001, 0.8660252, -1.9749582, 2.246099, 1.6222093)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Boarder" type="Sprite3D" parent="Board/Walls" unique_id=1482750803]
+transform = Transform3D(0.102, 0, 0, 0, -0.010569485, -0.10145091, 0, 0.10145091, -0.010569485, -0.00369066, 1.0365103, 0.14879996)
+modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
+shaded = true
+texture = ExtResource("4_kry3j")
+
 [node name="UI" type="Marker3D" parent="." unique_id=1488794454]
-transform = Transform3D(0.4, 0, 0, 0, 0.17069161, 0.36175182, 0, -0.36175182, 0.17069161, 2.6622362, 1.5204476, 0.48234022)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 
 [node name="Hand" type="Sprite3D" parent="UI" unique_id=229675133]
 unique_name_in_owner = true
+transform = Transform3D(0.9387824, 0.29812264, -0.17265734, 0, 0.5011667, 0.86535066, 0.3445107, -0.812376, 0.47048652, 7.613916, 2.4729438, 0.46174794)
 visible = false
 texture = ExtResource("2_bo1nx")
 

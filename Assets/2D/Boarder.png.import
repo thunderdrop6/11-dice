@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvtwff5ri555p"
-path.s3tc="res://.godot/imported/Board.png-67014dd4684528c0a1df66b39e3dadf5.s3tc.ctex"
+uid="uid://ysr6squre78t"
+path.s3tc="res://.godot/imported/Boarder.png-2cd9c3ebda16001baadb012033b85722.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/2D/Board.png"
-dest_files=["res://.godot/imported/Board.png-67014dd4684528c0a1df66b39e3dadf5.s3tc.ctex"]
+source_file="res://Assets/2D/Boarder.png"
+dest_files=["res://.godot/imported/Boarder.png-2cd9c3ebda16001baadb012033b85722.s3tc.ctex"]
 
 [params]
 
