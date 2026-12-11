@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv5xeu1u5dq3i"]
 
 [ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/D6.gd" id="1_ely04"]
-[ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/D6Texture.png" id="1_owhaq"]
+[ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/Dice/D6Texture.png" id="1_owhaq"]
 [ext_resource type="ArrayMesh" uid="uid://gbvqkl4ffdwr" path="res://Assets/3D/Dice.obj" id="2_ely04"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q5eyi"]

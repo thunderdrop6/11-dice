@@ -2,24 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ysr6squre78t"
-path.s3tc="res://.godot/imported/Boarder.png-2cd9c3ebda16001baadb012033b85722.s3tc.ctex"
+uid="uid://daqq3o7s38g5h"
+path="res://.godot/imported/Felt.png-3036afb2af7bbb3ff1b4618f85816039.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/2D/Boarder.png"
-dest_files=["res://.godot/imported/Boarder.png-2cd9c3ebda16001baadb012033b85722.s3tc.ctex"]
+source_file="res://Assets/2D/OnDesk/Felt.png"
+dest_files=["res://.godot/imported/Felt.png-3036afb2af7bbb3ff1b4618f85816039.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.07
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

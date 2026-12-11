@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
 
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
-[ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/HandWithDicePlaceHolder.png" id="2_bo1nx"]
-[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/Felt.png" id="2_kry3j"]
+[ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/OnDesk/HandWithDicePlaceHolder.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
-[ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/Boarder.png" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/OnDesk/Boarder.png" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
+[ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -33,19 +35,24 @@ light_energy = 0.72
 light_specular = 0.208
 
 [node name="SpotLight3D" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
-transform = Transform3D(0.40033126, -0.40042, 0.8242565, -0.052630905, 0.8879478, 0.45692316, -0.91485786, -0.22630198, 0.33439878, 3.9408612, 3.1155908, 1.8536143)
-light_color = Color(0.6111875, 0.78009707, 0.93893254, 1)
+transform = Transform3D(0.40033126, -0.40042, 0.8242565, -0.052630905, 0.8879478, 0.45692316, -0.91485786, -0.22630197, 0.3343988, 3.2867765, 2.947109, 1.8536143)
+light_color = Color(0.18860912, 0.58999324, 0.87071437, 1)
 light_energy = 4.369
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment" unique_id=605448142]
 transform = Transform3D(0.062369283, -0.83840424, -0.54146886, 0.48979622, -0.44698998, 0.7485317, -0.8696032, -0.31189474, 0.38276878, -3.1712656, 2.2802377, 0.4829334)
-light_color = Color(0.872263, 0.56595176, 0.6273883, 1)
+light_color = Color(0.88150513, 0.23961481, 0.3974449, 1)
+light_energy = 4.369
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment" unique_id=1701743959]
+transform = Transform3D(-0.07632887, -0.95300996, -0.29316527, -0.4458895, -0.23036003, 0.8649375, -0.89182764, 0.19673902, -0.40735403, -0.58497286, 2.2802377, -1.5186797)
+light_color = Color(0.53534615, 0.26014692, 0.5449411, 1)
 light_energy = 4.369
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
 transform = Transform3D(-0.5312391, -0.8337858, -0.15028751, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.3986016, -0.84296095, 3.6834853, 3.271708)
-light_color = Color(0.7273822, 0.64365864, 0.646342, 1)
-light_energy = 1.983
+light_color = Color(0.7750634, 0.7750634, 0.7750634, 1)
+light_energy = 1.191
 shadow_enabled = true
 spot_range = 7.0607853
 
@@ -111,7 +118,19 @@ transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 unique_name_in_owner = true
 transform = Transform3D(0.9387824, 0.29812264, -0.17265734, 0, 0.5011667, 0.86535066, 0.3445107, -0.812376, 0.47048652, 7.613916, 2.4729438, 0.46174794)
 visible = false
+sorting_offset = 5.0
 texture = ExtResource("2_bo1nx")
+
+[node name="Dial" type="Sprite3D" parent="UI" unique_id=1171343979]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.09758365, 0.31524187, 0, -0.31524187, 0.09758365, 9.665483, 2.4519277, -2.4836626)
+texture = ExtResource("5_21xkr")
+
+[node name="Pin" type="Sprite3D" parent="UI/Dial" unique_id=1369817199]
+unique_name_in_owner = true
+transform = Transform3D(1.0000004, -3.7252903e-09, -1.8626451e-09, -1.8626451e-09, 1.0000004, -8.940697e-08, 9.313226e-10, 2.9802322e-08, 1.0000004, -0.46027565, 1.6386027, 0.49343252)
+sorting_offset = 2.0
+texture = ExtResource("6_6bp64")
 
 [node name="Score" type="Label3D" parent="." unique_id=1020491026]
 unique_name_in_owner = true

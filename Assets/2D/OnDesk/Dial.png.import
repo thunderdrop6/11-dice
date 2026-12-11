@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdsymrejjm0ia"
-path.s3tc="res://.godot/imported/HandWithDicePlaceHolder.png-e17d9a6b9c5fc8a4f80ec96c799d4045.s3tc.ctex"
+uid="uid://3qmk5y6ft356"
+path.s3tc="res://.godot/imported/Dial.png-284090fe74af12e425a99cd2186b8b65.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/2D/HandWithDicePlaceHolder.png"
-dest_files=["res://.godot/imported/HandWithDicePlaceHolder.png-e17d9a6b9c5fc8a4f80ec96c799d4045.s3tc.ctex"]
+source_file="res://Assets/2D/OnDesk/Dial.png"
+dest_files=["res://.godot/imported/Dial.png-284090fe74af12e425a99cd2186b8b65.s3tc.ctex"]
 
 [params]
 
