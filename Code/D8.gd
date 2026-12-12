@@ -9,6 +9,11 @@ extends RigidBody3D
 @onready var _7: RayCast3D = %"7"
 @onready var _8: RayCast3D = %"8"
 
+@onready var click_1: AudioStreamPlayer3D = %Click1
+@onready var click_2: AudioStreamPlayer3D = %Click2
+@onready var click_3: AudioStreamPlayer3D = %Click3
+@onready var click_4: AudioStreamPlayer3D = %Click4
+
 @onready var still_time: Timer = %StillTime
 
 
@@ -70,6 +75,8 @@ func _on_still_time_timeout() -> void:
 			Settled = true
 		else:
 			self.linear_velocity = Vector3(randf_range(-5,5), 4, randf_range(-5,5))
+			click_1.pitch_scale = randf_range(0.9, 1.1)
+			click_1.play()
 
 
 func _on_mouse_entered() -> void:
@@ -78,3 +85,34 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	Hovering = false
+
+@export var min_impact_speed: float = 1
+@export var sound_cooldown: float = 0.4
+
+var last_sound_time: float = 0.0
+
+func _on_body_entered(_body: Node) -> void:
+	
+	var current_time := Time.get_ticks_msec() / 1000.0
+	
+	if current_time - last_sound_time < sound_cooldown:
+		return
+	
+	if linear_velocity.length() < min_impact_speed:
+		return
+	
+	last_sound_time = current_time
+	
+	var Clicks = randi_range(1,4)
+	if Clicks == 1:
+		click_1.pitch_scale = randf_range(0.9, 1.1)
+		click_1.play()
+	if Clicks == 2:
+		click_2.pitch_scale = randf_range(0.9, 1.1)
+		click_2.play()
+	if Clicks == 3:
+		click_3.pitch_scale = randf_range(0.9, 1.1)
+		click_3.play()
+	if Clicks == 4:
+		click_4.pitch_scale = randf_range(0.9, 1.1)
+		click_4.play()

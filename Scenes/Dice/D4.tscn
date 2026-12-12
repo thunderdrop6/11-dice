@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://boce6nu63auar" path="res://Code/D4.gd" id="1_7q8d0"]
 [ext_resource type="Texture2D" uid="uid://ddk8hy45qd6o3" path="res://Assets/2D/Dice/D4.png" id="1_31o48"]
 [ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_7q8d0"]
+[ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="4_uahjq"]
+[ext_resource type="AudioStream" uid="uid://b2h4akkj5o80h" path="res://Assets/SFX/Dice/Hit2.mp3" id="5_r6xhd"]
+[ext_resource type="AudioStream" uid="uid://crw00t2rngjoc" path="res://Assets/SFX/Dice/Hit3.mp3" id="6_vxscw"]
+[ext_resource type="AudioStream" uid="uid://fx7p20ei5mvb" path="res://Assets/SFX/Dice/Hit4.mp3" id="7_45vun"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8bisk"]
 points = PackedVector3Array(0, -0.65, -1, -0.8660254, -0.65, 0.5, 0, 0.65, -9.787083e-05, 0.8660254, -0.65, 0.5)
@@ -65,7 +69,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 script = ExtResource("1_7q8d0")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=912367618]
-transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0, 0)
+transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_8bisk")
 
 [node name="StillTime" type="Timer" parent="CollisionShape3D2" unique_id=196587743]
@@ -106,6 +110,27 @@ width_curve = SubResource("Curve_l5l4h")
 color = Color(1, 1, 1, 0.21960784)
 color_gradient = SubResource("Gradient_ely04")
 
+[node name="Click1" type="AudioStreamPlayer3D" parent="." unique_id=1460608590]
+unique_name_in_owner = true
+stream = ExtResource("4_uahjq")
+volume_db = -6.765
+
+[node name="Click2" type="AudioStreamPlayer3D" parent="." unique_id=1532170045]
+unique_name_in_owner = true
+stream = ExtResource("5_r6xhd")
+volume_db = -6.765
+
+[node name="Click3" type="AudioStreamPlayer3D" parent="." unique_id=217136120]
+unique_name_in_owner = true
+stream = ExtResource("6_vxscw")
+volume_db = -6.765
+
+[node name="Click4" type="AudioStreamPlayer3D" parent="." unique_id=676631134]
+unique_name_in_owner = true
+stream = ExtResource("7_45vun")
+volume_db = -6.765
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="timeout" from="CollisionShape3D2/StillTime" to="." method="_on_still_time_timeout"]

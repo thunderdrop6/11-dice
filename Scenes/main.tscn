@@ -13,6 +13,10 @@
 [ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="9_hptm8"]
 [ext_resource type="Texture2D" uid="uid://c1t7aq14ielf8" path="res://Assets/2D/OnDesk/Tutorials/Straight.png" id="9_jkdf5"]
 [ext_resource type="Texture2D" uid="uid://bsiyop3senoxq" path="res://Assets/2D/OnDesk/Tutorials/11's Dice.png" id="10_wsu2k"]
+[ext_resource type="AudioStream" uid="uid://lkthe56arg8n" path="res://Assets/SFX/Scoring/EndScore.wav" id="14_jkdf5"]
+[ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="15_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://b030jo11m3b1r" path="res://Assets/SFX/Dice/DiceShaking.mp3" id="15_wsu2k"]
+[ext_resource type="AudioStream" uid="uid://cbin383cox4r8" path="res://Assets/SFX/Dice/DiceRoll.wav" id="16_k12tt"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -122,21 +126,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0
 script = ExtResource("1_jjgbg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Board" unique_id=1763024756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030620575, 5.3538716e-09)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Board" unique_id=1847630290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030620575, 5.3538716e-09)
 material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="Felt" type="Sprite3D" parent="Board" unique_id=449767172]
-transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, -0.086322226, 0.28157526, -0.4205147)
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, -0.086322226, 0.2979346, -0.4205147)
 sorting_offset = -1.0
 modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
 shaded = true
 texture = ExtResource("2_kry3j")
 
 [node name="Pair" type="Sprite3D" parent="Board" unique_id=347365931]
-transform = Transform3D(0.14, 0, 0, 0, 2.7259006e-08, 0.14, 0, -0.14, 2.7259006e-08, -0.15897924, 0.27218467, 1.0928403)
+transform = Transform3D(0.14, 0, 0, 0, 2.7259006e-08, 0.14, 0, -0.14, 2.7259006e-08, -0.15897924, 0.30069548, 1.0928403)
 texture = ExtResource("8_fdnlq")
 
 [node name="Straight" type="Sprite3D" parent="Board/Pair" unique_id=774746945]
@@ -182,7 +188,7 @@ texture = ExtResource("4_kry3j")
 
 [node name="Score" type="Label3D" parent="Board" unique_id=1020491026]
 unique_name_in_owner = true
-transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.06359887, 0.272185, -0.8445012)
+transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.06359887, 0.2845545, -0.8445012)
 outline_modulate = Color(1, 1, 1, 1)
 font = ExtResource("9_hptm8")
 font_size = 64
@@ -194,3 +200,30 @@ unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, 0.53688437, 1.9265916, 0, -1.9265916, 0.53688437, -2.6156464, 1.6635745, -0.98584247)
 font = ExtResource("9_hptm8")
 font_size = 64
+
+[node name="SFX" type="Node" parent="." unique_id=2066897971]
+
+[node name="EndScore" type="AudioStreamPlayer" parent="SFX" unique_id=1766823310]
+unique_name_in_owner = true
+stream = ExtResource("14_jkdf5")
+
+[node name="SelectDice" type="AudioStreamPlayer" parent="SFX" unique_id=1131858416]
+unique_name_in_owner = true
+stream = ExtResource("15_h1bgf")
+volume_db = -0.085
+pitch_scale = 1.65
+
+[node name="ShakeDice" type="AudioStreamPlayer" parent="SFX" unique_id=486079410]
+unique_name_in_owner = true
+stream = ExtResource("15_wsu2k")
+pitch_scale = 0.9
+
+[node name="DiceEnd" type="Timer" parent="SFX/ShakeDice" unique_id=870643594]
+wait_time = 0.3
+
+[node name="Rolled" type="AudioStreamPlayer" parent="SFX" unique_id=1849938720]
+unique_name_in_owner = true
+stream = ExtResource("16_k12tt")
+pitch_scale = 0.9
+
+[connection signal="timeout" from="SFX/ShakeDice/DiceEnd" to="Board" method="_on_dice_end_timeout"]

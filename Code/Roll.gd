@@ -4,6 +4,12 @@ const D6 = preload("res://Scenes/Dice/D6.tscn")
 const D4 = preload("res://Scenes/Dice/D4.tscn")
 const D8 = preload("res://Scenes/Dice/D8.tscn")
 
+
+@onready var shake_dice: AudioStreamPlayer = %ShakeDice
+@onready var rolled: AudioStreamPlayer = %Rolled
+@onready var dice_end: Timer = $"../SFX/ShakeDice/DiceEnd"
+
+
 @onready var hand: Sprite3D = %Hand
 @onready var score: Label3D = %Score
 
@@ -32,11 +38,14 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("RollDice"):
 			hand.visible = true
 			Direction = get_viewport().get_mouse_position()
+			shake_dice.play()
 		if event.is_action_released("RollDice"):
 			hand.visible = false
 			Direction = (get_viewport().get_mouse_position() - Direction).normalized()
 			Roll(Direction, D6S, D4S, D8S)
 			CanRoll = false
+			dice_end.start()
+			rolled.play()
 
 
 func Roll(ThrowDirection: Vector2, D4Amount: int, D6Amount: int, D8Amount : int):
@@ -76,3 +85,7 @@ func NewGame():
 	D6S = MaxD6
 	D4S = MaxD4
 	D8S = MaxD8
+
+
+func _on_dice_end_timeout() -> void:
+	shake_dice.stop()

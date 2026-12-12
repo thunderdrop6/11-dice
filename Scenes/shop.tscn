@@ -87,19 +87,20 @@ texture_normal = ExtResource("2_io27d")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
 layout_mode = 0
-offset_left = 439.00003
-offset_top = 405.0
-offset_right = 7659.0
-offset_bottom = 5815.0
-scale = Vector2(0.05, 0.05)
+offset_left = 362.0
+offset_top = 400.0
+offset_right = 1362.0
+offset_bottom = 1149.0
+scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("4_fdj0q")
 
 [node name="Label" type="Label" parent="Exit" unique_id=2003057515]
 layout_mode = 0
-offset_left = 2559.999
-offset_top = 1539.9998
-offset_right = 5879.999
-offset_bottom = 3559.9998
+offset_left = 274.0
+offset_top = 136.0
+offset_right = 3594.0
+offset_bottom = 2156.0
+scale = Vector2(0.2369817, 0.2369817)
 theme_override_font_sizes/font_size = 1000
 text = "Exit"
 

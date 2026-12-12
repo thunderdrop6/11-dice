@@ -5,6 +5,10 @@ extends Label3D
 @onready var cash: Label3D = %Cash
 @onready var shop: Control = %Shop
 
+@onready var end_score: AudioStreamPlayer = %EndScore
+@onready var select_dice: AudioStreamPlayer = %SelectDice
+
+
 @export var DiceActive = []
 @export var BDiceActive = []
 @export var Score = 0
@@ -12,6 +16,8 @@ extends Label3D
 
 func AddDice(roll : int, Adding : bool, Dice : Object):
 	if Adding:
+		select_dice.pitch_scale = randf_range(1.2,1.6)
+		select_dice.play()
 		BDiceActive.append(Dice)
 		DiceActive.append(roll)
 		text = "".join(DiceActive)
@@ -19,6 +25,8 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 		DiceActive.remove_at(BDiceActive.find(Dice))
 		BDiceActive.erase(Dice)
 		text = "".join(DiceActive)
+		select_dice.pitch_scale = randf_range(0.6,0.8)
+		select_dice.play()
 
 func _process(_delta: float) -> void:
 	if DiceActive.size() > 0 and Input.is_action_just_pressed("Score"):
@@ -43,6 +51,7 @@ func _process(_delta: float) -> void:
 					#Multiple Of 11
 		value.text = str(Score)
 		
+		end_score.play()
 		DiceActive = []
 		BDiceActive = []
 		text = ""
