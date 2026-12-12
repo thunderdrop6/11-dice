@@ -69,7 +69,7 @@ spot_attenuation = -0.6
 spot_angle = 37.37
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
-transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, -0.84296095, 4.7172337, 4.1838946)
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, -0.84296095, 4.6115046, 3.1018317)
 light_color = Color(0.9447086, 0.7045681, 0.3616493, 1)
 light_energy = 8.349
 shadow_enabled = true
@@ -137,7 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0401447, -5.9604645e-08, 0
 unique_name_in_owner = true
 transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.019594193, -0.0051608086, -0.23081353)
 sorting_offset = 5.0
-modulate = Color(0, 1, 0, 0.49019608)
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_fevyy")
 
 [node name="Spot2" type="Node3D" parent="DiceSpots" unique_id=1250464782]
@@ -148,7 +148,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99828887, -5.9604645e-08, 
 unique_name_in_owner = true
 transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.014938593, -0.0051608086, -0.23081356)
 sorting_offset = 5.0
-modulate = Color(0, 1, 0, 0.49019608)
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_fevyy")
 
 [node name="Spot3" type="Node3D" parent="DiceSpots" unique_id=1751023436]
@@ -161,7 +161,7 @@ transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0
 sorting_offset = 5.0
 flip_h = true
 flip_v = true
-modulate = Color(0, 1, 0, 0.49019608)
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_fevyy")
 
 [node name="Spot4" type="Node3D" parent="DiceSpots" unique_id=78541321]
@@ -173,7 +173,7 @@ unique_name_in_owner = true
 transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013340414, -0.0051608086, -0.23081356)
 sorting_offset = 5.0
 flip_v = true
-modulate = Color(0, 1, 0, 0.49019608)
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_fevyy")
 
 [node name="Spot5" type="Node3D" parent="DiceSpots" unique_id=743918946]
@@ -184,7 +184,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0197365, -5.9604645e-08, 0.
 unique_name_in_owner = true
 transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013234615, -0.0051608086, -0.23081356)
 sorting_offset = 5.0
-modulate = Color(0, 1, 0, 0.49019608)
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("7_fevyy")
 
 [node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
@@ -202,7 +202,7 @@ material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="Felt" type="Sprite3D" parent="Board" unique_id=449767172]
-transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, -0.086322226, 0.2979346, -0.4205147)
+transform = Transform3D(1.02, 0, 0, 0, -4.4585615e-08, -1.02, 0, 1.02, -4.4585615e-08, -0.086322226, 0.2979346, -0.4205147)
 sorting_offset = -1.0
 modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
 shaded = true

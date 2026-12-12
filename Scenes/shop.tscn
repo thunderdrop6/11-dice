@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="4_fdj0q"]
+[ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="4_k6jq0"]
 
 [node name="Shop" type="Control" unique_id=597179133]
 layout_mode = 3
@@ -75,14 +76,14 @@ offset_right = -879.58405
 offset_bottom = 1035.2399
 text = "-$"
 
-[node name="Candy" type="TextureButton" parent="." unique_id=1782185200]
+[node name="Candy" type="TextureButton" parent="money" unique_id=1782185200]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -150.99994
-offset_top = -74.0
-offset_right = 1897.0
-offset_bottom = 1974.0
-scale = Vector2(0.28764147, 0.28764147)
+offset_left = -645.0
+offset_top = -337.0
+offset_right = -245.0
+offset_bottom = 63.0
+scale = Vector2(2, 2)
 texture_normal = ExtResource("2_io27d")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
@@ -104,7 +105,27 @@ scale = Vector2(0.2369817, 0.2369817)
 theme_override_font_sizes/font_size = 1000
 text = "Exit"
 
+[node name="D6Buy" type="TextureButton" parent="." unique_id=1562055048]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 172.0
+offset_right = 1211.0
+offset_bottom = 497.0
+texture_normal = ExtResource("4_k6jq0")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="D6Buy" unique_id=73423411]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 183.99998
+offset_right = 149.0
+offset_bottom = 277.0
+theme_override_font_sizes/font_size = 68
+text = "$10"
+
 [connection signal="pressed" from="money/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
-[connection signal="pressed" from="Candy" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="money/Candy" to="." method="_on_texture_button_3_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="D6Buy" to="." method="_on_d_6_buy_pressed"]

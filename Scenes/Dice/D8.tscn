@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4rhn30xgbl0s"]
 
 [ext_resource type="Script" uid="uid://1ekuw7gidejh" path="res://Code/D8.gd" id="1_7atls"]
-[ext_resource type="Texture2D" uid="uid://5ju14g65s2fg" path="res://Assets/2D/Dice/D8.png" id="2_7atls"]
+[ext_resource type="Texture2D" uid="uid://5ju14g65s2fg" path="res://Assets/2D/Dice/Textures/D8.png" id="2_7atls"]
 [ext_resource type="ArrayMesh" uid="uid://cm87we2o4ksu0" path="res://Assets/3D/D8.obj" id="3_7atls"]
 [ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_x0qt3"]
 [ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="5_2ilgy"]
