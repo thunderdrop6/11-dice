@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://8u7gsipefb37"]
 
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
-[ext_resource type="Texture2D" uid="uid://cl754kl3nf3sa" path="res://Assets/2D/Placeholderbackground.JPG" id="2_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="4_fdj0q"]
 
@@ -14,23 +13,19 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2shtd")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1246528069]
-position = Vector2(614, 340)
-scale = Vector2(0.2840712, 0.21614584)
-texture = ExtResource("2_fdj0q")
-
-[node name="money" type="Label" parent="Background" unique_id=191382012]
+[node name="money" type="Label" parent="." unique_id=191382012]
 unique_name_in_owner = true
 visible = false
 modulate = Color(0, 0.89668065, 0.4114976, 1)
-offset_left = -556.1986
-offset_top = -1420.3373
-offset_right = -399.1986
-offset_bottom = -1332.3373
+layout_mode = 0
+offset_left = 456.0
+offset_top = 33.0
+offset_right = 613.0
+offset_bottom = 121.0
 theme_override_font_sizes/font_size = 64
 text = "0"
 
-[node name="TextureButton" type="TextureButton" parent="Background/money" unique_id=113582128]
+[node name="TextureButton" type="TextureButton" parent="money" unique_id=113582128]
 layout_mode = 0
 offset_left = -1605.2313
 offset_top = -152.6747
@@ -43,7 +38,7 @@ texture_hover = ExtResource("2_io27d")
 texture_disabled = ExtResource("2_io27d")
 texture_focused = ExtResource("2_io27d")
 
-[node name="Label" type="Label" parent="Background/money/TextureButton" unique_id=1688595725]
+[node name="Label" type="Label" parent="money/TextureButton" unique_id=1688595725]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = -1
@@ -55,7 +50,7 @@ offset_right = 2620.4158
 offset_bottom = 1125.2399
 text = "+$"
 
-[node name="TextureButton2" type="TextureButton" parent="Background/money" unique_id=1546557303]
+[node name="TextureButton2" type="TextureButton" parent="money" unique_id=1546557303]
 layout_mode = 0
 offset_left = -992.70886
 offset_top = -134.16867
@@ -68,7 +63,7 @@ texture_hover = ExtResource("2_io27d")
 texture_disabled = ExtResource("2_io27d")
 texture_focused = ExtResource("2_io27d")
 
-[node name="Label2" type="Label" parent="Background/money/TextureButton2" unique_id=1108095485]
+[node name="Label2" type="Label" parent="money/TextureButton2" unique_id=1108095485]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = -1
@@ -92,14 +87,23 @@ texture_normal = ExtResource("2_io27d")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
 layout_mode = 0
-offset_left = 441.99997
-offset_top = 438.0
-offset_right = 7662.0
-offset_bottom = 5848.0
+offset_left = 439.00003
+offset_top = 405.0
+offset_right = 7659.0
+offset_bottom = 5815.0
 scale = Vector2(0.05, 0.05)
 texture_normal = ExtResource("4_fdj0q")
 
-[connection signal="pressed" from="Background/money/TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="Background/money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[node name="Label" type="Label" parent="Exit" unique_id=2003057515]
+layout_mode = 0
+offset_left = 2559.999
+offset_top = 1539.9998
+offset_right = 5879.999
+offset_bottom = 3559.9998
+theme_override_font_sizes/font_size = 1000
+text = "Exit"
+
+[connection signal="pressed" from="money/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
 [connection signal="pressed" from="Candy" to="." method="_on_texture_button_3_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

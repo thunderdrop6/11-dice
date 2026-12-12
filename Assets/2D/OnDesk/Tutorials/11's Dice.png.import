@@ -3,23 +3,22 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsiyop3senoxq"
-path.s3tc="res://.godot/imported/11\'s Dice.png-1b54544c26ac5822f9d0216a68cd2680.s3tc.ctex"
+path="res://.godot/imported/11's Dice.png-1b54544c26ac5822f9d0216a68cd2680.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/2D/OnDesk/Tutorials/11's Dice.png"
-dest_files=["res://.godot/imported/11\\'s Dice.png-1b54544c26ac5822f9d0216a68cd2680.s3tc.ctex"]
+dest_files=["res://.godot/imported/11's Dice.png-1b54544c26ac5822f9d0216a68cd2680.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.29
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

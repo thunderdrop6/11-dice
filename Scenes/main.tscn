@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://8u7gsipefb37" path="res://Scenes/shop.tscn" id="1_ynf5e"]
-[ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/OnDesk/HandWithDicePlaceHolder.png" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://bb4h4pk6cq4io" path="res://Assets/2D/OnDesk/Hand.png" id="2_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/OnDesk/Boarder.png" id="4_kry3j"]
@@ -16,13 +16,13 @@
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
-background_color = Color(0.14278379, 0.16164404, 0.26020584, 1)
+background_color = Color(0.012967691, 0.016330753, 0.040513664, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(20, 0.5, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
-albedo_color = Color(0.24830389, 0.13118804, 0.07197117, 1)
+albedo_color = Color(0.1429778, 0.06569554, 0.028119903, 1)
 uv1_scale = Vector3(0.9, 0.76, 0.8)
 uv1_offset = Vector3(0.13, -0.105, 0)
 
@@ -37,7 +37,7 @@ environment = SubResource("Environment_g4v7s")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1668135357]
 transform = Transform3D(0.77330124, -0.038490694, -0.63286936, 0.6340388, 0.04694492, 0.77187496, 2.3583677e-09, -0.99815565, 0.060707152, -5.9880896, 7.4417777, 0.62610984)
 light_color = Color(0.98184496, 0.8823405, 0.87063783, 1)
-light_energy = 0.72
+light_energy = 0.159
 light_specular = 0.208
 
 [node name="ColoredLights" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
@@ -63,6 +63,13 @@ spot_angle = 37.37
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
 transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, -0.84296095, 4.7172337, 4.1838946)
+light_color = Color(0.9447086, 0.7045681, 0.3616493, 1)
+light_energy = 8.349
+shadow_enabled = true
+spot_range = 7.0607853
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment" unique_id=1266771288]
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, 4.868797, 5.425695, -0.20041513)
 light_color = Color(0.9259463, 0.7088804, 0.44116265, 1)
 light_energy = 8.349
 shadow_enabled = true
@@ -80,20 +87,24 @@ transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 
 [node name="Hand" type="Sprite3D" parent="UI" unique_id=229675133]
 unique_name_in_owner = true
-transform = Transform3D(0.9387824, 0.29812264, -0.17265734, 0, 0.5011667, 0.86535066, 0.3445107, -0.812376, 0.47048652, 7.613916, 2.4729438, 0.46174794)
+transform = Transform3D(0.3355627, 0.098725796, 0.012284024, -0.056823086, 0.15472043, 0.30876, 0.08166282, -0.2980181, 0.16436663, 8.0020485, 2.4729438, 3.6457822)
 visible = false
 sorting_offset = 5.0
-texture = ExtResource("2_bo1nx")
+flip_v = true
+shaded = true
+texture = ExtResource("2_fdnlq")
 
 [node name="Dial" type="Sprite3D" parent="UI" unique_id=1171343979]
 unique_name_in_owner = true
 transform = Transform3D(0.3, 0, 0, 0, 0.09758365, 0.31524187, 0, -0.31524187, 0.09758365, 9.665483, 2.4519277, -2.4836626)
+shaded = true
 texture = ExtResource("5_21xkr")
 
 [node name="Pin" type="Sprite3D" parent="UI/Dial" unique_id=1369817199]
 unique_name_in_owner = true
 transform = Transform3D(-0.11667081, -0.993171, 0, 0.993171, -0.11667081, 0, 0, 0, 1.0000004, -0.46027184, 1.847331, 0.14225101)
 sorting_offset = 2.0
+shaded = true
 texture = ExtResource("6_6bp64")
 
 [node name="Value" type="Label3D" parent="UI/Dial" unique_id=964181322]
@@ -118,7 +129,7 @@ material_override = SubResource("StandardMaterial3D_jjvhh")
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="Felt" type="Sprite3D" parent="Board" unique_id=449767172]
-transform = Transform3D(0.14, 0, 0, 0, -6.1195937e-09, -0.14, 0, 0.14, -6.1195937e-09, -0.010581365, 0.2815753, -0.47276044)
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, -1, 0, 1, -4.3711395e-08, -0.086322226, 0.28157526, -0.4205147)
 sorting_offset = -1.0
 modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
 shaded = true
