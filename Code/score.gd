@@ -8,9 +8,15 @@ extends Label3D
 @onready var end_score: AudioStreamPlayer = %EndScore
 @onready var select_dice: AudioStreamPlayer = %SelectDice
 
+@onready var spot_1: Node3D = %Spot1
+@onready var spot_2: Node3D = %Spot2
+@onready var spot_3: Node3D = %Spot3
+@onready var spot_4: Node3D = %Spot4
+@onready var spot_5: Node3D = %Spot5
 
 @export var DiceActive = []
 @export var BDiceActive = []
+@export var DiceSpots = []
 @export var Score = 0
 @export var Money = 0
 
@@ -21,10 +27,38 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 			select_dice.play()
 			BDiceActive.append(Dice)
 			DiceActive.append(roll)
+			DiceSpots.append(Dice.global_position)
+			if BDiceActive.find(Dice) == 0:
+				Dice.global_position = spot_1.global_position
+			if BDiceActive.find(Dice) == 1:
+				Dice.global_position = spot_2.global_position
+			if BDiceActive.find(Dice) == 2:
+				Dice.global_position = spot_3.global_position
+			if BDiceActive.find(Dice) == 3:
+				Dice.global_position = spot_4.global_position
+			if BDiceActive.find(Dice) == 4:
+				Dice.global_position = spot_5.global_position
+			
 			text = "".join(DiceActive)
 	if not Adding:
+		Dice.global_position = DiceSpots.get(BDiceActive.find(Dice))
+		DiceSpots.erase(DiceSpots.get(BDiceActive.find(Dice)))
 		DiceActive.remove_at(BDiceActive.find(Dice))
 		BDiceActive.erase(Dice)
+		
+		for I in BDiceActive.size():
+			var Die = BDiceActive.get(I)
+			if BDiceActive.find(Die) == 0:
+				Die.global_position = spot_1.global_position
+			if BDiceActive.find(Die) == 1:
+				Die.global_position = spot_2.global_position
+			if BDiceActive.find(Die) == 2:
+				Die.global_position = spot_3.global_position
+			if BDiceActive.find(Die) == 3:
+				Die.global_position = spot_4.global_position
+			if BDiceActive.find(Die) == 4:
+				Die.global_position = spot_5.global_position
+		
 		text = "".join(DiceActive)
 		select_dice.pitch_scale = randf_range(0.6,0.8)
 		select_dice.play()

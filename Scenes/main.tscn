@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="9_hptm8"]
 [ext_resource type="Texture2D" uid="uid://c1t7aq14ielf8" path="res://Assets/2D/OnDesk/Tutorials/Straight.png" id="9_jkdf5"]
 [ext_resource type="Texture2D" uid="uid://bsiyop3senoxq" path="res://Assets/2D/OnDesk/Tutorials/11's Dice.png" id="10_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://xtikjh87ikwj" path="res://Assets/2D/OnDesk/DiceSpots.png" id="11_b3802"]
 [ext_resource type="AudioStream" uid="uid://lkthe56arg8n" path="res://Assets/SFX/Scoring/EndScore.wav" id="14_jkdf5"]
 [ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="15_h1bgf"]
 [ext_resource type="AudioStream" uid="uid://b030jo11m3b1r" path="res://Assets/SFX/Dice/DiceShaking.mp3" id="15_wsu2k"]
@@ -119,6 +120,30 @@ text = "0000000000"
 font = ExtResource("7_344ge")
 font_size = 64
 horizontal_alignment = 2
+
+[node name="DiceSpot" type="Sprite3D" parent="." unique_id=1339647237]
+transform = Transform3D(0.8, 0, 0, 0, -1.7484555e-07, 0.8, 0, -0.8, -1.7484555e-07, -0.15897924, 0.30069566, -0.46917877)
+texture = ExtResource("11_b3802")
+
+[node name="Spot1" type="Node3D" parent="DiceSpot" unique_id=2018068925]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0401447, -5.9604645e-08, 0.25)
+
+[node name="Spot2" type="Node3D" parent="DiceSpot" unique_id=1250464782]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99828887, -5.9604645e-08, 0.25)
+
+[node name="Spot3" type="Node3D" parent="DiceSpot" unique_id=1751023436]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03646262, -5.9604645e-08, 0.25)
+
+[node name="Spot4" type="Node3D" parent="DiceSpot" unique_id=78541321]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0154191, -5.9604645e-08, 0.25)
+
+[node name="Spot5" type="Node3D" parent="DiceSpot" unique_id=743918946]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0197365, -5.9604645e-08, 0.25)
 
 [node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
 unique_name_in_owner = true
