@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
 [ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
 [ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="7_344ge"]
+[ext_resource type="Texture2D" uid="uid://tciasac7mkuw" path="res://Assets/2D/OnDesk/DiceSpot.png" id="7_fevyy"]
+[ext_resource type="Script" uid="uid://bbgnttbdhcf75" path="res://Code/dice_spots.gd" id="7_hibaj"]
 [ext_resource type="Texture2D" uid="uid://b32n781grr5h4" path="res://Assets/2D/OnDesk/Tutorials/Pair.png" id="8_fdnlq"]
 [ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="9_hptm8"]
 [ext_resource type="Texture2D" uid="uid://c1t7aq14ielf8" path="res://Assets/2D/OnDesk/Tutorials/Straight.png" id="9_jkdf5"]
@@ -121,29 +123,69 @@ font = ExtResource("7_344ge")
 font_size = 64
 horizontal_alignment = 2
 
-[node name="DiceSpot" type="Sprite3D" parent="." unique_id=1339647237]
+[node name="DiceSpots" type="Sprite3D" parent="." unique_id=1339647237]
+unique_name_in_owner = true
 transform = Transform3D(0.8, 0, 0, 0, -1.7484555e-07, 0.8, 0, -0.8, -1.7484555e-07, -0.15897924, 0.30069566, -0.46917877)
 texture = ExtResource("11_b3802")
+script = ExtResource("7_hibaj")
 
-[node name="Spot1" type="Node3D" parent="DiceSpot" unique_id=2018068925]
+[node name="Spot1" type="Node3D" parent="DiceSpots" unique_id=2018068925]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0401447, -5.9604645e-08, 0.25)
 
-[node name="Spot2" type="Node3D" parent="DiceSpot" unique_id=1250464782]
+[node name="DiceSpot1" type="Sprite3D" parent="DiceSpots/Spot1" unique_id=1870468146]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.019594193, -0.0051608086, -0.23081353)
+sorting_offset = 5.0
+modulate = Color(0, 1, 0, 0.49019608)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot2" type="Node3D" parent="DiceSpots" unique_id=1250464782]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99828887, -5.9604645e-08, 0.25)
 
-[node name="Spot3" type="Node3D" parent="DiceSpot" unique_id=1751023436]
+[node name="DiceSpot2" type="Sprite3D" parent="DiceSpots/Spot2" unique_id=370606135]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.014938593, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+modulate = Color(0, 1, 0, 0.49019608)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot3" type="Node3D" parent="DiceSpots" unique_id=1751023436]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03646262, -5.9604645e-08, 0.25)
 
-[node name="Spot4" type="Node3D" parent="DiceSpot" unique_id=78541321]
+[node name="DiceSpot3" type="Sprite3D" parent="DiceSpots/Spot3" unique_id=1399362240]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.011110604, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+flip_h = true
+flip_v = true
+modulate = Color(0, 1, 0, 0.49019608)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot4" type="Node3D" parent="DiceSpots" unique_id=78541321]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0154191, -5.9604645e-08, 0.25)
 
-[node name="Spot5" type="Node3D" parent="DiceSpot" unique_id=743918946]
+[node name="DiceSpot4" type="Sprite3D" parent="DiceSpots/Spot4" unique_id=246257207]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013340414, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+flip_v = true
+modulate = Color(0, 1, 0, 0.49019608)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot5" type="Node3D" parent="DiceSpots" unique_id=743918946]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0197365, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot5" type="Sprite3D" parent="DiceSpots/Spot5" unique_id=174626132]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013234615, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+modulate = Color(0, 1, 0, 0.49019608)
+texture = ExtResource("7_fevyy")
 
 [node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
 unique_name_in_owner = true

@@ -3,23 +3,16 @@
 [ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/D6.gd" id="1_ely04"]
 [ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/Dice/D6Texture.png" id="1_owhaq"]
 [ext_resource type="ArrayMesh" uid="uid://gbvqkl4ffdwr" path="res://Assets/3D/Dice.obj" id="2_ely04"]
-[ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_s33h4"]
 [ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="5_pihwh"]
 [ext_resource type="AudioStream" uid="uid://b2h4akkj5o80h" path="res://Assets/SFX/Dice/Hit2.mp3" id="6_cdcqr"]
 [ext_resource type="AudioStream" uid="uid://crw00t2rngjoc" path="res://Assets/SFX/Dice/Hit3.mp3" id="7_iovb6"]
 [ext_resource type="AudioStream" uid="uid://fx7p20ei5mvb" path="res://Assets/SFX/Dice/Hit4.mp3" id="8_ij7ur"]
+[ext_resource type="PackedScene" uid="uid://c4kcrmcqv5hto" path="res://Scenes/Dice/D6outline.tscn" id="8_pihwh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q5eyi"]
 size = Vector3(0.35, 0.35, 0.35)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_k12tt"]
-render_priority = 0
-shader = ExtResource("3_s33h4")
-shader_parameter/color = Color(0.094583906, 0.06188204, 0.026210371, 1)
-shader_parameter/size = 1.0999999977648
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41ll7"]
-next_pass = SubResource("ShaderMaterial_k12tt")
 albedo_color = Color(0.93151057, 0.844829, 0.47582698, 1)
 albedo_texture = ExtResource("1_owhaq")
 stencil_flags = 2
@@ -37,6 +30,8 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_ely04")
+
+[node name="Outline" parent="." unique_id=715772150 instance=ExtResource("8_pihwh")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=310718182]
 transform = Transform3D(1.11, 0, 0, 0, 1.11, 0, 0, 0, 1.11, 0, 0, 0)
@@ -77,7 +72,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 target_position = Vector3(0, 0, -0.1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
+[node name="DiceBody" type="MeshInstance3D" parent="." unique_id=1978888235]
 transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0, 0.175, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_41ll7")
 mesh = ExtResource("2_ely04")

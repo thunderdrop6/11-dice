@@ -69,9 +69,9 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 func _process(_delta: float) -> void:
 	if DiceActive.size() > 0 and Input.is_action_just_pressed("Score"):
 		for A in DiceActive.size():
-			if BDiceActive.get(A).is_in_group("D6"):
-				board.D4S -= 1
 			if BDiceActive.get(A).is_in_group("D4"):
+				board.D4S -= 1
+			if BDiceActive.get(A).is_in_group("D6"):
 				board.D6S -= 1
 			if BDiceActive.get(A).is_in_group("D8"):
 				board.D8S -= 1

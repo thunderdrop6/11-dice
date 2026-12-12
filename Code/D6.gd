@@ -107,3 +107,7 @@ func _on_body_entered(_body: Node) -> void:
 	if Clicks == 4:
 		click_4.pitch_scale = randf_range(0.9, 1.1)
 		click_4.play()
+
+
+func Recolor():
+	print("yay")

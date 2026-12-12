@@ -5,6 +5,7 @@ const D4 = preload("res://Scenes/Dice/D4.tscn")
 const D8 = preload("res://Scenes/Dice/D8.tscn")
 
 
+
 @onready var shake_dice: AudioStreamPlayer = %ShakeDice
 @onready var rolled: AudioStreamPlayer = %Rolled
 @onready var dice_end: Timer = $"../SFX/ShakeDice/DiceEnd"
@@ -16,9 +17,9 @@ const D8 = preload("res://Scenes/Dice/D8.tscn")
 @export var Strength = 4
 @export var CanRoll = true
 
-@export var MaxD8 = 3
-@export var MaxD6 = 3
-@export var MaxD4 = 3
+@export var MaxD8 = 0
+@export var MaxD6 = 5
+@export var MaxD4 = 0
 
 @export var D8S = 0
 @export var D6S = 0

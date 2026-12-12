@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c4kcrmcqv5hto"]
+
+[ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="1_ivfwk"]
+[ext_resource type="Script" uid="uid://c8iho4in6w302" path="res://Code/d6_outline.gd" id="2_gmo2q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pihwh"]
+render_priority = 0
+shader = ExtResource("1_ivfwk")
+shader_parameter/color = Color(0.08007134, 0.03060216, 9.024516e-09, 1)
+shader_parameter/size = 1.0999999977648
+
+[sub_resource type="BoxMesh" id="BoxMesh_pihwh"]
+
+[node name="Outline" type="MeshInstance3D" unique_id=715772150]
+transform = Transform3D(-1.5298985e-08, -0.35, 0, 0.35, -1.5298985e-08, 0, 0, 0, 0.35, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_pihwh")
+mesh = SubResource("BoxMesh_pihwh")
+script = ExtResource("2_gmo2q")
