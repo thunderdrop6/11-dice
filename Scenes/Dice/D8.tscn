@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c4rhn30xgbl0s"]
+
+[ext_resource type="Script" uid="uid://1ekuw7gidejh" path="res://Code/D8.gd" id="1_7atls"]
+[ext_resource type="Texture2D" uid="uid://5ju14g65s2fg" path="res://Assets/2D/Dice/D8.png" id="2_7atls"]
+[ext_resource type="ArrayMesh" uid="uid://cm87we2o4ksu0" path="res://Assets/3D/D8.obj" id="3_7atls"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0kg1d"]
+points = PackedVector3Array(0, 0.5, 0, 0.5, 0, 0, 0, 0, -0.5, -0.5, 0, 0, 0, 0, 0.5, 0, -0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0qt3"]
+albedo_color = Color(0.9107848, 0.5674901, 0.7767192, 1)
+albedo_texture = ExtResource("2_7atls")
+
+[sub_resource type="Curve" id="Curve_l5l4h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ely04"]
+colors = PackedColorArray(0.8911531, 0.5667802, 0.4084793, 0.36078432, 1, 1, 1, 0)
+
+[node name="D8" type="RigidBody3D" unique_id=1549339551 groups=["D8", "Dice"]]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("1_7atls")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=143152792]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.3, 0)
+shape = SubResource("ConvexPolygonShape3D_0kg1d")
+
+[node name="StillTime" type="Timer" parent="CollisionShape3D2" unique_id=196587743]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="1" type="RayCast3D" parent="CollisionShape3D2" unique_id=646216729]
+unique_name_in_owner = true
+transform = Transform3D(0.8246299, -0.53890234, -0.17195696, 0.06859419, 0.39700705, -0.9152484, 0.5614978, 0.7429461, 0.36434948, 0.1265033, -0.22108474, -0.13873672)
+target_position = Vector3(0, -0.1, 0)
+
+[node name="2" type="RayCast3D" parent="CollisionShape3D2" unique_id=80753136]
+unique_name_in_owner = true
+transform = Transform3D(-0.6325273, -0.26645634, 0.72726166, 0.005400602, 0.9374217, 0.3481526, -0.7745187, 0.22414376, -0.59150606, 0.113998726, 0.22002938, -0.12556136)
+target_position = Vector3(0, 0, 0.1)
+
+[node name="3" type="RayCast3D" parent="CollisionShape3D2" unique_id=1787037903]
+unique_name_in_owner = true
+transform = Transform3D(0.28626123, 0.82594496, -0.48566294, -0.38558307, -0.36471692, -0.84752953, -0.8771428, 0.4298783, 0.21406633, 0.14989454, -0.19983011, 0.13352537)
+target_position = Vector3(0, 0.1, 0)
+
+[node name="4" type="RayCast3D" parent="CollisionShape3D2" unique_id=1157425738]
+unique_name_in_owner = true
+transform = Transform3D(-0.47876543, -0.20424667, -0.85385334, -0.43559545, -0.7891485, 0.43301243, -0.7622592, 0.57924646, 0.2888484, 0.1363449, 0.24045381, 0.09201812)
+target_position = Vector3(-0.1, 0, 0)
+
+[node name="5" type="RayCast3D" parent="CollisionShape3D2" unique_id=704065950]
+unique_name_in_owner = true
+transform = Transform3D(-0.49999994, 3.9474577e-15, -0.86602503, -0.61237204, 0.70710635, 0.35355335, 0.6123723, 0.7071064, -0.3535533, -0.15358171, -0.18552342, 0.12378318)
+target_position = Vector3(0.1, 0, 0)
+
+[node name="6" type="RayCast3D" parent="CollisionShape3D2" unique_id=417657012]
+unique_name_in_owner = true
+transform = Transform3D(-0.78914857, 0.4330122, 0.43559545, 0.047367156, 0.749999, -0.6597389, -0.6123718, -0.49999955, -0.6123718, -0.12184949, 0.19644806, 0.1326267)
+target_position = Vector3(0, 0, -0.1)
+
+[node name="7" type="RayCast3D" parent="CollisionShape3D2" unique_id=1376454892]
+unique_name_in_owner = true
+transform = Transform3D(0.70710653, -0.35355324, 0.6123724, 0, 0.866025, 0.49999976, -0.7071065, -0.3535532, 0.61237234, -0.13902548, -0.20260194, -0.10896653)
+target_position = Vector3(0, 0, -0.1)
+
+[node name="8" type="RayCast3D" parent="CollisionShape3D2" unique_id=645310835]
+unique_name_in_owner = true
+transform = Transform3D(0.7071064, 0.49999967, 0.4999997, 0, 0.70710635, -0.7071064, -0.7071064, 0.49999967, 0.4999997, -0.13948445, 0.20414439, -0.12674338)
+target_position = Vector3(0, 0, -0.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_x0qt3")
+mesh = ExtResource("3_7atls")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1628210312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+custom_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 0.8, 0.8)
+lifetime = 0.5
+width = 0.4
+width_curve = SubResource("Curve_l5l4h")
+color = Color(1, 1, 1, 0.21960784)
+color_gradient = SubResource("Gradient_ely04")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="CollisionShape3D2/StillTime" to="." method="_on_still_time_timeout"]

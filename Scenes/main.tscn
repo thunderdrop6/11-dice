@@ -181,6 +181,5 @@ script = ExtResource("4_jjvhh")
 [node name="Cash" type="Label3D" parent="." unique_id=960050054]
 unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, 0.53688437, 1.9265916, 0, -1.9265916, 0.53688437, -2.6156464, 1.6635745, -0.98584247)
-text = "00"
 font = ExtResource("9_hptm8")
 font_size = 64

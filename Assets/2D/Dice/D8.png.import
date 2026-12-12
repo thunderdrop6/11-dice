@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://denglwqddpj81"
-path.s3tc="res://.godot/imported/D4_D4.png-39ce0379aa9dfe37d87cc8b064bbb6b6.s3tc.ctex"
+uid="uid://5ju14g65s2fg"
+path.s3tc="res://.godot/imported/D8.png-c6af24b8844f6b5b781c01b8b25a9852.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "148726fec3367784ec1dfd32df41094a"
-}
 
 [deps]
 
-source_file="res://Assets/3D/D4_D4.png"
-dest_files=["res://.godot/imported/D4_D4.png-39ce0379aa9dfe37d87cc8b064bbb6b6.s3tc.ctex"]
+source_file="res://Assets/2D/Dice/D8.png"
+dest_files=["res://.godot/imported/D8.png-c6af24b8844f6b5b781c01b8b25a9852.s3tc.ctex"]
 
 [params]
 

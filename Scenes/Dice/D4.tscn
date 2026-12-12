@@ -50,14 +50,14 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_ely04"]
-colors = PackedColorArray(1, 1, 1, 0.36078432, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 0.6313726, 0.36078432, 1, 1, 1, 0)
 
-[node name="D4" type="RigidBody3D" unique_id=1549339551 groups=["D6", "Dice"]]
+[node name="D4" type="RigidBody3D" unique_id=1549339551 groups=["D4", "Dice"]]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
 script = ExtResource("1_7q8d0")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=912367618]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_8bisk")
 
 [node name="StillTime" type="Timer" parent="CollisionShape3D2" unique_id=196587743]
@@ -86,7 +86,7 @@ transform = Transform3D(4.2857146, 2.8571427, 2.4743583, -2.857143, -1.2488972e-
 target_position = Vector3(-0.1, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_q3crg")
 mesh = SubResource("ArrayMesh_31o48")
 
