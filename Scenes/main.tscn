@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
 
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://8u7gsipefb37" path="res://Scenes/shop.tscn" id="1_ynf5e"]
 [ext_resource type="Texture2D" uid="uid://bdsymrejjm0ia" path="res://Assets/2D/OnDesk/HandWithDicePlaceHolder.png" id="2_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/OnDesk/Boarder.png" id="4_kry3j"]
 [ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
 [ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
+[ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="7_344ge"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -65,6 +67,40 @@ spot_range = 7.0607853
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
 
+[node name="Shop" parent="." unique_id=597179133 instance=ExtResource("1_ynf5e")]
+unique_name_in_owner = true
+visible = false
+
+[node name="UI" type="Marker3D" parent="." unique_id=1488794454]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="Hand" type="Sprite3D" parent="UI" unique_id=229675133]
+unique_name_in_owner = true
+transform = Transform3D(0.9387824, 0.29812264, -0.17265734, 0, 0.5011667, 0.86535066, 0.3445107, -0.812376, 0.47048652, 7.613916, 2.4729438, 0.46174794)
+visible = false
+sorting_offset = 5.0
+texture = ExtResource("2_bo1nx")
+
+[node name="Dial" type="Sprite3D" parent="UI" unique_id=1171343979]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.09758365, 0.31524187, 0, -0.31524187, 0.09758365, 9.665483, 2.4519277, -2.4836626)
+texture = ExtResource("5_21xkr")
+
+[node name="Pin" type="Sprite3D" parent="UI/Dial" unique_id=1369817199]
+unique_name_in_owner = true
+transform = Transform3D(-0.11667081, -0.993171, 0, 0.993171, -0.11667081, 0, 0, 0, 1.0000004, -0.46027184, 1.847331, 0.14225101)
+sorting_offset = 2.0
+texture = ExtResource("6_6bp64")
+
+[node name="Value" type="Label3D" parent="UI/Dial" unique_id=964181322]
+unique_name_in_owner = true
+transform = Transform3D(8.332876, -0.07933167, 0, 0.08726486, 7.5753403, 0, 0, 0, 7.5757556, 6.170006, -0.9813614, 0.057502747)
+sorting_offset = 5.0
+text = "0000000000"
+font = ExtResource("7_344ge")
+font_size = 64
+horizontal_alignment = 2
+
 [node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0)
@@ -117,37 +153,11 @@ modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
 shaded = true
 texture = ExtResource("4_kry3j")
 
-[node name="UI" type="Marker3D" parent="." unique_id=1488794454]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
-
-[node name="Hand" type="Sprite3D" parent="UI" unique_id=229675133]
-unique_name_in_owner = true
-transform = Transform3D(0.9387824, 0.29812264, -0.17265734, 0, 0.5011667, 0.86535066, 0.3445107, -0.812376, 0.47048652, 7.613916, 2.4729438, 0.46174794)
-visible = false
-sorting_offset = 5.0
-texture = ExtResource("2_bo1nx")
-
-[node name="Dial" type="Sprite3D" parent="UI" unique_id=1171343979]
-unique_name_in_owner = true
-transform = Transform3D(0.3, 0, 0, 0, 0.09758365, 0.31524187, 0, -0.31524187, 0.09758365, 9.665483, 2.4519277, -2.4836626)
-texture = ExtResource("5_21xkr")
-
-[node name="Pin" type="Sprite3D" parent="UI/Dial" unique_id=1369817199]
-unique_name_in_owner = true
-transform = Transform3D(1.0000004, -3.7252903e-09, -1.8626451e-09, -1.8626451e-09, 1.0000004, -8.940697e-08, 9.313226e-10, 2.9802322e-08, 1.0000004, -0.46027565, 1.6386027, 0.49343252)
-sorting_offset = 2.0
-texture = ExtResource("6_6bp64")
-
 [node name="Score" type="Label3D" parent="." unique_id=1020491026]
 unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, -0.06359887, 0.27218485, -0.84450126)
 font_size = 64
 script = ExtResource("4_jjvhh")
-
-[node name="Value" type="Label3D" parent="." unique_id=964181322]
-unique_name_in_owner = true
-transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, -0.06359887, 0.27218485, 0.7408557)
-font_size = 64
 
 [node name="Cash" type="Label3D" parent="." unique_id=960050054]
 unique_name_in_owner = true

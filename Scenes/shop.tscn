@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
 [ext_resource type="Texture2D" uid="uid://cl754kl3nf3sa" path="res://Assets/2D/Placeholderbackground.JPG" id="2_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
+[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="4_fdj0q"]
 
 [node name="Shop" type="Control" unique_id=597179133]
 layout_mode = 3
@@ -79,7 +80,7 @@ offset_right = -879.58405
 offset_bottom = 1035.2399
 text = "-$"
 
-[node name="TextureButton3" type="TextureButton" parent="." unique_id=1782185200]
+[node name="Candy" type="TextureButton" parent="." unique_id=1782185200]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 686.0
@@ -89,6 +90,16 @@ offset_bottom = 2069.0
 scale = Vector2(0.28764147, 0.28764147)
 texture_normal = ExtResource("2_io27d")
 
+[node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
+layout_mode = 0
+offset_left = 109.00001
+offset_top = 396.0
+offset_right = 7329.0
+offset_bottom = 5806.0
+scale = Vector2(0.05, 0.05)
+texture_normal = ExtResource("4_fdj0q")
+
 [connection signal="pressed" from="Background/money/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="Background/money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
-[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="Candy" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

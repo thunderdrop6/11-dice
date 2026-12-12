@@ -3,6 +3,7 @@ extends Label3D
 @onready var board: StaticBody3D = %Board
 @onready var value: Label3D = %Value
 @onready var cash: Label3D = %Cash
+@onready var shop: Control = %Shop
 
 @export var DiceActive = []
 @export var BDiceActive = []
@@ -43,11 +44,12 @@ func _process(_delta: float) -> void:
 		DiceActive = []
 		BDiceActive = []
 		text = ""
-		board.NewRound()
+		if not board.D4S + board.D6S == 0:
+			board.NewRound()
 	
 	if board.D4S + board.D6S == 0 and Input.is_action_just_pressed("Score"):
 		Money += round(Score / 100)
 		Score = 0
 		value.text = ""
 		cash.text = "$" + str(Money)
-		board.NewGame()
+		shop.visible = true

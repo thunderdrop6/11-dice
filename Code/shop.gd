@@ -1,8 +1,10 @@
 extends Control
 var money = 0
-@onready var texture_button_3: TextureButton = %TextureButton3
+
+@onready var candy: TextureButton = %Candy
 
 @onready var Money: Label = %money
+@onready var board: StaticBody3D = %Board
 
 func _on_texture_button_pressed() -> void:
 	if money > 0: 
@@ -16,6 +18,12 @@ func _on_texture_button_2_pressed() -> void:
 
 func _on_texture_button_3_pressed() -> void:
 	if money > 10: 
-		texture_button_3.visible = false
+		candy.visible = false
 		money -= 10 
 		Money.text = str(money)
+
+
+func _on_exit_pressed() -> void:
+	visible = false
+	board.NewGame()
+	board.NewRound()
