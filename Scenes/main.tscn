@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
 [ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
 [ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="7_344ge"]
+[ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="9_hptm8"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -156,10 +157,14 @@ texture = ExtResource("4_kry3j")
 [node name="Score" type="Label3D" parent="." unique_id=1020491026]
 unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, -0.06359887, 0.27218485, -0.84450126)
+outline_modulate = Color(1, 1, 1, 1)
+font = ExtResource("9_hptm8")
 font_size = 64
+outline_size = 3
 script = ExtResource("4_jjvhh")
 
 [node name="Cash" type="Label3D" parent="." unique_id=960050054]
 unique_name_in_owner = true
-transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, -0.06359887, 0.27218485, 1.5106192)
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 0, 0.272, 1.511)
+font = ExtResource("9_hptm8")
 font_size = 64
