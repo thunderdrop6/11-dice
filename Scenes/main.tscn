@@ -211,9 +211,9 @@ modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
 shaded = true
 texture = ExtResource("4_kry3j")
 
-[node name="Score" type="Label3D" parent="Board" unique_id=1020491026]
+[node name="Score" type="Label3D" parent="Board" unique_id=1020491026 groups=["Using"]]
 unique_name_in_owner = true
-transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.06359887, 0.2845545, -0.8445012)
+transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.13956064, 0.2850001, -1.3625445)
 outline_modulate = Color(1, 1, 1, 1)
 font = ExtResource("9_hptm8")
 font_size = 64

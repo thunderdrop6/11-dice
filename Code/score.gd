@@ -40,11 +40,14 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 				Dice.global_position = spot_5.global_position
 			
 			text = "".join(DiceActive)
+			Dice.add_to_group("Using")
 	if not Adding:
 		Dice.global_position = DiceSpots.get(BDiceActive.find(Dice))
 		DiceSpots.erase(DiceSpots.get(BDiceActive.find(Dice)))
 		DiceActive.remove_at(BDiceActive.find(Dice))
 		BDiceActive.erase(Dice)
+		
+		Dice.remove_from_group("Using")
 		
 		for I in BDiceActive.size():
 			var Die = BDiceActive.get(I)

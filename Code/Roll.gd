@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_released("RollDice"):
 			hand.visible = false
 			Direction = (get_viewport().get_mouse_position() - Direction).normalized()
-			Roll(Direction, D6S, D4S, D8S)
+			Roll(Direction, D4S, D6S, D8S)
 			CanRoll = false
 			dice_end.start()
 			rolled.play()
