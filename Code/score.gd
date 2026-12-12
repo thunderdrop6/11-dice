@@ -15,13 +15,14 @@ extends Label3D
 @export var Money = 0
 
 func AddDice(roll : int, Adding : bool, Dice : Object):
-	if Adding:
-		select_dice.pitch_scale = randf_range(1.2,1.6)
-		select_dice.play()
-		BDiceActive.append(Dice)
-		DiceActive.append(roll)
-		text = "".join(DiceActive)
-	else:
+	if not BDiceActive.size() == 5:
+		if Adding:
+			select_dice.pitch_scale = randf_range(1.2,1.6)
+			select_dice.play()
+			BDiceActive.append(Dice)
+			DiceActive.append(roll)
+			text = "".join(DiceActive)
+	if not Adding:
 		DiceActive.remove_at(BDiceActive.find(Dice))
 		BDiceActive.erase(Dice)
 		text = "".join(DiceActive)

@@ -16,7 +16,7 @@ const D8 = preload("res://Scenes/Dice/D8.tscn")
 @export var Strength = 4
 @export var CanRoll = true
 
-@export var MaxD8 = 2
+@export var MaxD8 = 3
 @export var MaxD6 = 3
 @export var MaxD4 = 3
 
@@ -72,6 +72,9 @@ func RollDice(DiceRolled: Object, ThrowDirection: Vector2):
 
 func Land(Rolled : int, Adding : bool, Dice : Object):
 	score.AddDice(Rolled, Adding, Dice)
+
+func Switch(Dice : Object):
+	find_child(Dice.name).Swich()
 
 func NewRound():
 	RoundNum += 1

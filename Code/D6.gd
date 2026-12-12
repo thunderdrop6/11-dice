@@ -12,7 +12,6 @@ extends RigidBody3D
 @onready var click_3: AudioStreamPlayer3D = %Click3
 @onready var click_4: AudioStreamPlayer3D = %Click4
 
-
 @onready var still_time: Timer = %StillTime
 
 
@@ -34,7 +33,8 @@ func _process(_delta: float) -> void:
 	
 	if Settled and Hovering and Input.is_action_just_pressed("RollDice"):
 		get_parent().Land(NumberLanded, not Using, self)
-		Using = not Using
+		if not get_parent().score.BDiceActive.size() == 5:
+			Using = not Using
 
 
 
