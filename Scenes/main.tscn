@@ -56,7 +56,7 @@ spot_angle = 37.37
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment/ColoredLights" unique_id=1701743959]
 transform = Transform3D(0.8088062, -0.5493838, 0.20978531, -0.1635406, 0.13253416, 0.97759354, -0.56487787, -0.8249921, 0.017347857, 2.703293, 2.2296486, -5.481023)
-light_color = Color(0.53534615, 0.26014692, 0.5449411, 1)
+light_color = Color(0.31430766, 0.6255609, 0.28221962, 1)
 light_energy = 4.369
 spot_attenuation = -0.6
 spot_angle = 37.37

@@ -3,13 +3,23 @@
 [ext_resource type="Script" uid="uid://cptis753ftpvc" path="res://Code/D6.gd" id="1_ely04"]
 [ext_resource type="Texture2D" uid="uid://ds6ws77yctmjc" path="res://Assets/2D/Dice/D6Texture.png" id="1_owhaq"]
 [ext_resource type="ArrayMesh" uid="uid://gbvqkl4ffdwr" path="res://Assets/3D/Dice.obj" id="2_ely04"]
+[ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_s33h4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q5eyi"]
 size = Vector3(0.35, 0.35, 0.35)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s33h4"]
-albedo_color = Color(0.99215686, 0.91764706, 0.6627451, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k12tt"]
+render_priority = 0
+shader = ExtResource("3_s33h4")
+shader_parameter/color = Color(0.094583906, 0.06188204, 0.026210371, 1)
+shader_parameter/size = 1.0999999977648
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41ll7"]
+next_pass = SubResource("ShaderMaterial_k12tt")
+albedo_color = Color(0.93151057, 0.844829, 0.47582698, 1)
 albedo_texture = ExtResource("1_owhaq")
+stencil_flags = 2
+stencil_outline_thickness = 0.097
 
 [sub_resource type="Curve" id="Curve_l5l4h"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -62,7 +72,7 @@ target_position = Vector3(0, 0, -0.1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
 transform = Transform3D(-7.649493e-09, -0.175, 0, 0.175, -7.649493e-09, 0, 0, 0, 0.175, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_s33h4")
+material_override = SubResource("StandardMaterial3D_41ll7")
 mesh = ExtResource("2_ely04")
 
 [node name="Trail3D" type="Trail3D" parent="." unique_id=1628210312]

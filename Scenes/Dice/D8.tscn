@@ -3,11 +3,19 @@
 [ext_resource type="Script" uid="uid://1ekuw7gidejh" path="res://Code/D8.gd" id="1_7atls"]
 [ext_resource type="Texture2D" uid="uid://5ju14g65s2fg" path="res://Assets/2D/Dice/D8.png" id="2_7atls"]
 [ext_resource type="ArrayMesh" uid="uid://cm87we2o4ksu0" path="res://Assets/3D/D8.obj" id="3_7atls"]
+[ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_x0qt3"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0kg1d"]
 points = PackedVector3Array(0, 0.5, 0, 0.5, 0, 0, 0, 0, -0.5, -0.5, 0, 0, 0, 0, 0.5, 0, -0.5, 0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q3crg"]
+render_priority = 0
+shader = ExtResource("3_x0qt3")
+shader_parameter/color = Color(0.09164015, 0.022274388, 0.0015582932, 1)
+shader_parameter/size = 1.0999999977648
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0qt3"]
+next_pass = SubResource("ShaderMaterial_q3crg")
 albedo_color = Color(0.9107848, 0.5674901, 0.7767192, 1)
 albedo_texture = ExtResource("2_7atls")
 
