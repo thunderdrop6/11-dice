@@ -27,7 +27,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_ely04"]
-colors = PackedColorArray(0.8911531, 0.5667802, 0.4084793, 0.36078432, 1, 1, 1, 0)
+colors = PackedColorArray(0.8901961, 0.5686275, 0.40784314, 0.50980395, 1, 1, 1, 0)
 
 [node name="D12" type="RigidBody3D" unique_id=1549339551 groups=["D12", "Dice"]]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
@@ -108,7 +108,6 @@ material_override = SubResource("StandardMaterial3D_sbm50")
 mesh = ExtResource("4_u0clf")
 
 [node name="Trail3D" type="Trail3D" parent="." unique_id=1628210312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
 custom_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 0.8, 0.8)
 lifetime = 0.5
 width = 0.4
