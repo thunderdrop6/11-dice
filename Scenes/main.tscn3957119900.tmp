@@ -1,0 +1,426 @@
+[gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
+
+[ext_resource type="Texture2D" uid="uid://d143x3lmioqvw" path="res://Assets/2D/OnDesk/Dice Amount.png" id="1_ee4r6"]
+[ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://8u7gsipefb37" path="res://Scenes/shop.tscn" id="1_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://uofnvkx1fwt5" path="res://Assets/2D/Dice/Icons/4 sided die icon.png" id="2_cbgmd"]
+[ext_resource type="Texture2D" uid="uid://bb4h4pk6cq4io" path="res://Assets/2D/OnDesk/Hand.png" id="2_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="2_kry3j"]
+[ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="3_1w6v2"]
+[ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/OnDesk/Boarder.png" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://cmfnkoms4deov" path="res://Assets/2D/Dice/Icons/D8 icon.png" id="4_ueoa1"]
+[ext_resource type="Texture2D" uid="uid://cs3e7v7la7hm6" path="res://Assets/2D/Dice/Icons/D12 icon.png" id="5_6vcvc"]
+[ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
+[ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
+[ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="7_344ge"]
+[ext_resource type="Texture2D" uid="uid://tciasac7mkuw" path="res://Assets/2D/OnDesk/DiceSpot.png" id="7_fevyy"]
+[ext_resource type="Script" uid="uid://bbgnttbdhcf75" path="res://Code/dice_spots.gd" id="7_hibaj"]
+[ext_resource type="Texture2D" uid="uid://b32n781grr5h4" path="res://Assets/2D/OnDesk/Tutorials/Pair.png" id="8_fdnlq"]
+[ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="9_hptm8"]
+[ext_resource type="Texture2D" uid="uid://c1t7aq14ielf8" path="res://Assets/2D/OnDesk/Tutorials/Straight.png" id="9_jkdf5"]
+[ext_resource type="Texture2D" uid="uid://bsiyop3senoxq" path="res://Assets/2D/OnDesk/Tutorials/11's Dice.png" id="10_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://xtikjh87ikwj" path="res://Assets/2D/OnDesk/DiceSpots.png" id="11_b3802"]
+[ext_resource type="Script" uid="uid://cnolbwbkvs71f" path="res://Scenes/amount_needed.gd" id="12_e08e2"]
+[ext_resource type="AudioStream" uid="uid://lkthe56arg8n" path="res://Assets/SFX/Scoring/EndScore.wav" id="14_jkdf5"]
+[ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="15_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://b030jo11m3b1r" path="res://Assets/SFX/Dice/DiceShaking.mp3" id="15_wsu2k"]
+[ext_resource type="AudioStream" uid="uid://cbin383cox4r8" path="res://Assets/SFX/Dice/DiceRoll.wav" id="16_k12tt"]
+[ext_resource type="AudioStream" uid="uid://cq287omq0rhpb" path="res://Assets/SFX/Scoring/Collect.wav" id="18_pdsj5"]
+[ext_resource type="Texture2D" uid="uid://2gun758pv53l" path="res://Assets/2D/OnDesk/Tutorials/Left.png" id="20_6vcvc"]
+[ext_resource type="Texture2D" uid="uid://b6bht607pnxng" path="res://Assets/2D/OnDesk/Tutorials/Right.png" id="21_7k868"]
+[ext_resource type="Texture2D" uid="uid://b0tbnecpuukpp" path="res://Assets/2D/OnDesk/Tutorials/AddDice.png" id="21_hpc6h"]
+[ext_resource type="Script" uid="uid://bfv736aocbi17" path="res://Scenes/Instructions.gd" id="21_kltya"]
+[ext_resource type="AudioStream" uid="uid://blk74s36d77ni" path="res://Assets/SFX/song.mp3" id="27_1w6v2"]
+[ext_resource type="PackedScene" uid="uid://ccen3tib6jrg" path="res://Scenes/main_menu.tscn" id="28_ueoa1"]
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 1
+background_color = Color(0.012967691, 0.016330753, 0.040513664, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjvhh"]
+albedo_color = Color(0.1429778, 0.06569554, 0.028119903, 1)
+uv1_scale = Vector3(0.9, 0.76, 0.8)
+uv1_offset = Vector3(0.13, -0.105, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(20, 0.5, 10)
+
+[node name="Main" type="Node3D" unique_id=1702879784]
+
+[node name="DiceAmout" type="Sprite3D" parent="." unique_id=1758159914]
+transform = Transform3D(0.59999985, 0, 0, 0, 0.081429295, 0.5944485, 0, -0.5944485, 0.081429295, 3.6204727, 0.58741975, 1.4338187)
+texture = ExtResource("1_ee4r6")
+
+[node name="D4" type="Sprite3D" parent="DiceAmout" unique_id=1834702927]
+transform = Transform3D(0.29999998, -1.4901161e-08, 9.313226e-10, 0, 0.3, 7.450581e-09, -9.313226e-10, -7.450581e-09, 0.2999999, 0.02844572, 1.7656113, -0.15386677)
+texture = ExtResource("2_cbgmd")
+
+[node name="D4Amount" type="Label3D" parent="DiceAmout/D4" unique_id=968928254]
+unique_name_in_owner = true
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.50354, -0.36437178, 0.40283966)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D6" type="Sprite3D" parent="DiceAmout" unique_id=596406034]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, -0.21267939, 0.30206192, -0.15386677)
+texture = ExtResource("3_1w6v2")
+
+[node name="D6Amount" type="Label3D" parent="DiceAmout/D6" unique_id=2120390482]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 5.684342e-14, 0, -5.684342e-14, 2.25, 1.7304688, 0.67820644, 0.30212975)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D8" type="Sprite3D" parent="DiceAmout" unique_id=425439900]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, 0.056708336, -0.8352213, -0.15386677)
+texture = ExtResource("4_ueoa1")
+
+[node name="D8Amount" type="Label3D" parent="DiceAmout/D8" unique_id=1787244364]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 1.2789769e-13, 0, -1.2789769e-13, 2.25, 1.0570011, 0.6337762, 0.30212975)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D12" type="Sprite3D" parent="DiceAmout" unique_id=364237120]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, 0.090750694, -1.6257437, -0.15386677)
+texture = ExtResource("5_6vcvc")
+
+[node name="D12Amount" type="Label3D" parent="DiceAmout/D12" unique_id=1440194971]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 1.7763568e-13, 0, -1.7763568e-13, 2.25, 0.97189426, -0.10506153, 0.3021295)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1828076743]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1668135357]
+transform = Transform3D(0.77330124, -0.038490694, -0.63286936, 0.6340388, 0.04694492, 0.77187496, 2.3583677e-09, -0.99815565, 0.060707152, -5.9880896, 7.4417777, 0.62610984)
+light_color = Color(0.98184496, 0.8823405, 0.87063783, 1)
+light_energy = 0.159
+light_specular = 0.208
+
+[node name="ColoredLights" type="SpotLight3D" parent="WorldEnvironment" unique_id=311199636]
+transform = Transform3D(0.40033126, -0.40042, 0.8242565, -0.052630905, 0.8879478, 0.45692316, -0.91485786, -0.22630197, 0.3343988, 3.2867765, 2.947109, 1.8536143)
+light_color = Color(0.18860912, 0.58999324, 0.87071437, 1)
+light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="WorldEnvironment/ColoredLights" unique_id=605448142]
+transform = Transform3D(0.7947532, -0.026774585, -0.6063417, 0.6067324, 0.00939247, 0.7948506, -0.015586734, -0.9995974, 0.023709655, -2.2379508, 2.0771618, -5.753852)
+light_color = Color(0.88150513, 0.23961481, 0.3974449, 1)
+light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment/ColoredLights" unique_id=1701743959]
+transform = Transform3D(0.8088062, -0.5493838, 0.20978531, -0.1635406, 0.13253416, 0.97759354, -0.56487787, -0.8249921, 0.017347857, 2.703293, 2.2296486, -5.481023)
+light_color = Color(0.31430766, 0.6255609, 0.28221962, 1)
+light_energy = 4.369
+spot_attenuation = -0.6
+spot_angle = 37.37
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="WorldEnvironment" unique_id=176149042]
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, -0.84296095, 4.6115046, 3.1018317)
+light_color = Color(0.9447086, 0.7045681, 0.3616493, 1)
+light_energy = 8.349
+shadow_enabled = true
+spot_range = 7.0607853
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="WorldEnvironment" unique_id=1266771288]
+transform = Transform3D(-0.5312391, -0.8337858, -0.15028752, 0.26612705, -0.33263487, 0.90472674, -0.8043392, 0.44063064, 0.39860156, 4.868797, 5.425695, -0.20041513)
+light_color = Color(0.9259463, 0.7088804, 0.44116265, 1)
+light_energy = 8.349
+shadow_enabled = true
+spot_range = 7.0607853
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1565362327]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 4, 1.5)
+
+[node name="Shop" parent="." unique_id=597179133 instance=ExtResource("1_ynf5e")]
+unique_name_in_owner = true
+visible = false
+
+[node name="UI" type="Marker3D" parent="." unique_id=1488794454]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+
+[node name="Hand" type="Sprite3D" parent="UI" unique_id=229675133]
+unique_name_in_owner = true
+transform = Transform3D(0.3355627, 0.098725796, 0.012284024, -0.056823086, 0.15472043, 0.30876, 0.08166282, -0.2980181, 0.16436663, 8.0020485, 2.4729438, 3.6457822)
+visible = false
+sorting_offset = 5.0
+flip_v = true
+shaded = true
+texture = ExtResource("2_fdnlq")
+
+[node name="Dial" type="Sprite3D" parent="UI" unique_id=1171343979]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.09758365, 0.31524187, 0, -0.31524187, 0.09758365, 9.665483, 2.4519277, -2.4836626)
+shaded = true
+texture = ExtResource("5_21xkr")
+
+[node name="Pin" type="Sprite3D" parent="UI/Dial" unique_id=1369817199]
+unique_name_in_owner = true
+transform = Transform3D(-0.12186932, -0.9925464, 0, 0.9925464, -0.12186932, 0, 0, 0, 1.0000004, -0.46027184, 1.847331, 0.14225101)
+sorting_offset = 2.0
+shaded = true
+texture = ExtResource("6_6bp64")
+
+[node name="Value" type="Label3D" parent="UI/Dial" unique_id=964181322]
+unique_name_in_owner = true
+transform = Transform3D(8.332876, -0.07933167, 0, 0.08726486, 7.5753403, 0, 0, 0, 7.5757556, 6.170006, -0.9813614, 0.057502747)
+sorting_offset = 5.0
+text = "0"
+font = ExtResource("7_344ge")
+font_size = 64
+horizontal_alignment = 2
+
+[node name="RoundCount" type="Label3D" parent="UI/Dial" unique_id=1169465108]
+unique_name_in_owner = true
+transform = Transform3D(12.999287, -0.12377641, -1.3453227e-08, 0.13613312, 11.819351, 2.6862806e-06, -1.6142927e-08, -2.6862742e-06, 11.82, -14.496208, 3.2406664, 0.78956795)
+sorting_offset = 5.0
+text = "Round 1"
+font = ExtResource("7_344ge")
+font_size = 64
+
+[node name="Amount Needed" type="Label3D" parent="UI/Dial" unique_id=577404889]
+unique_name_in_owner = true
+transform = Transform3D(8.332876, -0.07933167, 0, 0.08726486, 7.57534, 0, -3.7252903e-09, -2.3841858e-07, 7.5757556, 6.4201546, -5.1011477, -0.24209881)
+sorting_offset = 5.0
+text = "0"
+font = ExtResource("7_344ge")
+font_size = 64
+horizontal_alignment = 2
+script = ExtResource("12_e08e2")
+
+[node name="DiceSpots" type="Sprite3D" parent="." unique_id=1339647237]
+unique_name_in_owner = true
+transform = Transform3D(0.8, 0, 0, 0, -1.7484555e-07, 0.8, 0, -0.8, -1.7484555e-07, -0.15897924, 0.30069566, -0.46917877)
+texture = ExtResource("11_b3802")
+script = ExtResource("7_hibaj")
+
+[node name="Spot1" type="Node3D" parent="DiceSpots" unique_id=2018068925]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0401447, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot1" type="Sprite3D" parent="DiceSpots/Spot1" unique_id=1870468146]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.019594193, -0.0051608086, -0.23081353)
+sorting_offset = 5.0
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot2" type="Node3D" parent="DiceSpots" unique_id=1250464782]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99828887, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot2" type="Sprite3D" parent="DiceSpots/Spot2" unique_id=370606135]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, 0.014938593, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot3" type="Node3D" parent="DiceSpots" unique_id=1751023436]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03646262, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot3" type="Sprite3D" parent="DiceSpots/Spot3" unique_id=1399362240]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.011110604, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+flip_h = true
+flip_v = true
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot4" type="Node3D" parent="DiceSpots" unique_id=78541321]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0154191, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot4" type="Sprite3D" parent="DiceSpots/Spot4" unique_id=246257207]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013340414, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+flip_v = true
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("7_fevyy")
+
+[node name="Spot5" type="Node3D" parent="DiceSpots" unique_id=743918946]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0197365, -5.9604645e-08, 0.25)
+
+[node name="DiceSpot5" type="Sprite3D" parent="DiceSpots/Spot5" unique_id=174626132]
+unique_name_in_owner = true
+transform = Transform3D(0.475, 0, 0, 0, 0.475, -8.305164e-08, 0, 8.305164e-08, 0.475, -0.013234615, -0.0051608086, -0.23081356)
+sorting_offset = 5.0
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("7_fevyy")
+
+[node name="Board" type="StaticBody3D" parent="." unique_id=717647274 groups=["Board"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0)
+script = ExtResource("1_jjgbg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Board" unique_id=1763024756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030620575, 5.3538716e-09)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Board" unique_id=1847630290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.030620575, 5.3538716e-09)
+material_override = SubResource("StandardMaterial3D_jjvhh")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Felt" type="Sprite3D" parent="Board" unique_id=449767172]
+transform = Transform3D(1.02, 0, 0, 0, -4.4585615e-08, -1.02, 0, 1.02, -4.4585615e-08, -0.086322226, 0.2979346, -0.4205147)
+sorting_offset = -1.0
+modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
+shaded = true
+texture = ExtResource("2_kry3j")
+
+[node name="Pair" type="Sprite3D" parent="Board" unique_id=347365931]
+transform = Transform3D(0.14, 0, 0, 0, 2.7259006e-08, 0.14, 0, -0.14, 2.7259006e-08, -0.24867588, 0.30069548, 1.0928403)
+texture = ExtResource("8_fdnlq")
+
+[node name="Straight" type="Sprite3D" parent="Board/Pair" unique_id=774746945]
+transform = Transform3D(1, 0, 0, 0, 1, 1.7763568e-15, 0, -1.7763568e-15, 1, 0, -3.6188278, 1.1920929e-07)
+texture = ExtResource("9_jkdf5")
+
+[node name="11\'s Dice" type="Sprite3D" parent="Board/Pair" unique_id=827404805]
+transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, 0, -7.279372, 2.3841858e-07)
+texture = ExtResource("10_wsu2k")
+
+[node name="Left" type="Sprite3D" parent="Board" unique_id=1677111182]
+unique_name_in_owner = true
+transform = Transform3D(0.2, 0, 0, 0, -8.742276e-09, 0.2, 0, -0.2, -8.742276e-09, -1.9697108, 0.30069557, 0.49471104)
+visible = false
+texture = ExtResource("20_6vcvc")
+script = ExtResource("21_kltya")
+
+[node name="Add" type="Sprite3D" parent="Board" unique_id=1620159020]
+unique_name_in_owner = true
+transform = Transform3D(0.1, 0, 0, 0, -4.371138e-09, 0.1, 0, -0.1, -4.371138e-09, -2.049892, 0.30069584, 0.36496943)
+visible = false
+texture = ExtResource("21_hpc6h")
+
+[node name="Right" type="Sprite3D" parent="Board" unique_id=589717394]
+unique_name_in_owner = true
+transform = Transform3D(0.2, 0, 0, 0, -8.742276e-09, 0.2, 0, -0.2, -8.742276e-09, 1.5889161, 0.3006956, 0.37761152)
+visible = false
+texture = ExtResource("21_7k868")
+
+[node name="Walls" type="StaticBody3D" parent="Board" unique_id=2075431874]
+transform = Transform3D(1.07, 0, 0, 0, 1.07, 0, 0, 0, 1.07, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Board/Walls" unique_id=29483746]
+transform = Transform3D(7.1054274e-15, 0.8660253, -0.49999982, -0.9999999, -8.7422784e-08, -1.5142069e-07, -1.7484555e-07, 0.49999982, 0.86602545, -2.2807114, 2.2460992, -0.1648069)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Board/Walls" unique_id=1011324516]
+transform = Transform3D(7.1054274e-15, 0.8660252, 0.5000001, -0.9999999, 8.742276e-08, -1.5142068e-07, -1.7484555e-07, -0.5000001, 0.8660253, 1.84604, 2.2460992, -0.44096017)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Board/Walls" unique_id=2085874591]
+transform = Transform3D(-2.842171e-14, -0.86602545, 0.49999973, -0.9999999, 8.7422684e-08, 1.5142068e-07, -1.7484552e-07, -0.49999973, -0.86602545, 1.6697149, 2.246099, 1.6701921)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Board/Walls" unique_id=2096084941]
+transform = Transform3D(0, -2.1855695e-07, 0.99999994, -0.9999999, 1.748455e-07, 2.400285e-14, -1.7484555e-07, -0.99999994, -2.1855692e-07, 0.004864458, 2.2460995, -1.7188867)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Board/Walls" unique_id=1321228089]
+transform = Transform3D(0, -2.1855692e-07, 0.9999999, -0.9999999, 1.7484564e-07, 2.400285e-14, -1.7484564e-07, -0.9999999, -2.1855692e-07, 0.004864458, 2.2460988, 2.6211197)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Board/Walls" unique_id=1155149810]
+transform = Transform3D(2.842171e-14, 0.8660252, 0.5000001, -0.9999999, 8.7422755e-08, -1.5142066e-07, -1.7484552e-07, -0.5000001, 0.8660252, -1.9749582, 2.246099, 1.6222093)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Boarder" type="Sprite3D" parent="Board/Walls" unique_id=1482750803]
+transform = Transform3D(0.102, 0, 0, 0, -0.010569485, -0.10145091, 0, 0.10145091, -0.010569485, -0.00369066, 1.0365103, 0.14879996)
+modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
+shaded = true
+texture = ExtResource("4_kry3j")
+
+[node name="Score" type="Label3D" parent="Board" unique_id=1020491026 groups=["Using"]]
+unique_name_in_owner = true
+transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.13956064, 0.2850001, -1.3625445)
+outline_modulate = Color(1, 1, 1, 1)
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+script = ExtResource("4_jjvhh")
+
+[node name="Score2" type="Label3D" parent="Board" unique_id=1400469004]
+unique_name_in_owner = true
+transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.24911791, 0.2849998, 0.40284032)
+outline_modulate = Color(1, 1, 1, 1)
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="SFX" type="Node" parent="." unique_id=2066897971]
+
+[node name="EndScore" type="AudioStreamPlayer" parent="SFX" unique_id=1766823310]
+unique_name_in_owner = true
+stream = ExtResource("14_jkdf5")
+volume_db = -15.935
+pitch_scale = 1.32
+
+[node name="Scored" type="AudioStreamPlayer" parent="SFX" unique_id=1197573864]
+unique_name_in_owner = true
+stream = ExtResource("18_pdsj5")
+
+[node name="SelectDice" type="AudioStreamPlayer" parent="SFX" unique_id=1131858416]
+unique_name_in_owner = true
+stream = ExtResource("15_h1bgf")
+volume_db = -0.085
+pitch_scale = 1.65
+
+[node name="ShakeDice" type="AudioStreamPlayer" parent="SFX" unique_id=486079410]
+unique_name_in_owner = true
+stream = ExtResource("15_wsu2k")
+pitch_scale = 0.9
+
+[node name="DiceEnd" type="Timer" parent="SFX/ShakeDice" unique_id=870643594]
+wait_time = 0.3
+
+[node name="Rolled" type="AudioStreamPlayer" parent="SFX" unique_id=1849938720]
+unique_name_in_owner = true
+stream = ExtResource("16_k12tt")
+pitch_scale = 0.9
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=1310137155]
+stream = ExtResource("27_1w6v2")
+volume_db = 0.125
+autoplay = true
+
+[node name="Cash" type="Label" parent="." unique_id=162390396]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 29.0
+offset_right = 232.0
+offset_bottom = 168.0
+theme_override_fonts/font = ExtResource("9_hptm8")
+theme_override_font_sizes/font_size = 100
+
+[node name="Main Menu" parent="." unique_id=1554407467 instance=ExtResource("28_ueoa1")]
+
+[connection signal="timeout" from="SFX/ShakeDice/DiceEnd" to="Board" method="_on_dice_end_timeout"]

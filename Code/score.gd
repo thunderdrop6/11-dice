@@ -127,7 +127,7 @@ func _process(_delta: float) -> void:
 	
 	if board.D4S + board.D6S + board.D8S == 0 and Input.is_action_just_pressed("Score"):
 		Money += round(Score / 100)
-		Score = 0
-		value.text = ""
+		score_2.text = ""
+		value.text = str(Score)
 		cash.text = "$" + str(Money)
 		shop.visible = true

@@ -2,6 +2,7 @@ extends Control
 
 @onready var candy: TextureButton = %Candy
 @onready var Money: Label = %money
+@onready var amount_needed: Label3D = %"Amount Needed"
 
 @onready var board: StaticBody3D = %Board
 @onready var score: Label3D = %Score
@@ -15,6 +16,8 @@ extends Control
 @onready var d_6_amount: Label3D = %D6Amount
 @onready var d_8_amount: Label3D = %D8Amount
 @onready var d_12_amount: Label3D = %D12Amount
+
+@onready var click: AudioStreamPlayer = %Click
 
 var D4Price = 3
 var D6Price = 3
@@ -44,9 +47,11 @@ func _ready() -> void:
 	UpdatePrice()
 
 func _on_exit_pressed() -> void:
+	click.play()
 	visible = false
 	board.NewGame()
 	board.NewRound()
+	amount_needed.Next()
 
 func UpdatePrice():
 	D4Price = round((pow(1.75, board.MaxD4 + 1)) * 4)
@@ -60,6 +65,7 @@ func UpdatePrice():
 	d_12_price.text = "$" + str(D12Price)
 
 func _on_d_4_buy_pressed() -> void:
+	click.play()
 	if score.Money >= D4Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D4Price
 		board.MaxD4 += 1
@@ -70,6 +76,7 @@ func _on_d_4_buy_pressed() -> void:
 
 
 func _on_d_6_buy_pressed() -> void:
+	click.play()
 	if score.Money >= D6Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D6Price
 		board.MaxD6 += 1
@@ -81,6 +88,7 @@ func _on_d_6_buy_pressed() -> void:
 
 
 func _on_d_8_buy_pressed() -> void:
+	click.play()
 	if score.Money >= D8Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D8Price
 		board.MaxD8 += 1
@@ -92,6 +100,7 @@ func _on_d_8_buy_pressed() -> void:
 
 
 func _on_d_12_buy_pressed() -> void:
+	click.play()
 	if score.Money >= D12Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D12Price
 		board.MaxD12 += 1

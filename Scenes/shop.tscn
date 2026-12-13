@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8u7gsipefb37"]
 
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
+[ext_resource type="Shader" uid="uid://cqm6k5ysbsei5" path="res://Code/Blur.gdshader" id="2_1sjcd"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
 [ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="4_k6jq0"]
 [ext_resource type="Texture2D" uid="uid://bokwl6cb1kvw2" path="res://Assets/2D/Computer/Exit.png" id="4_ow1eo"]
@@ -11,6 +12,11 @@
 [ext_resource type="Texture2D" uid="uid://cs3e7v7la7hm6" path="res://Assets/2D/Dice/Icons/D12 icon.png" id="8_tyrku"]
 [ext_resource type="Texture2D" uid="uid://1moo01cy2t6g" path="res://Assets/2D/Computer/Dice logo.png" id="10_5xp22"]
 [ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="11_ow1eo"]
+[ext_resource type="AudioStream" uid="uid://uirvk0151yvl" path="res://Assets/SFX/Click.mp3" id="12_k6pkm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ueoa1"]
+shader = ExtResource("2_1sjcd")
+shader_parameter/blur_amount = 2.1250001009375
 
 [sub_resource type="LabelSettings" id="LabelSettings_5xp22"]
 line_spacing = -30.0
@@ -25,6 +31,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2shtd")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1749070604]
+material = SubResource("ShaderMaterial_ueoa1")
+layout_mode = 0
+offset_left = -49.0
+offset_top = -62.0
+offset_right = 1334.0
+offset_bottom = 782.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1732283026]
 layout_mode = 0
@@ -270,6 +284,10 @@ theme_override_font_sizes/font_size = 128
 text = "SHOP"
 label_settings = SubResource("LabelSettings_5xp22")
 autowrap_mode = 1
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1138738042]
+unique_name_in_owner = true
+stream = ExtResource("12_k6pkm")
 
 [connection signal="pressed" from="money/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="money/TextureButton2" to="." method="_on_texture_button_2_pressed"]

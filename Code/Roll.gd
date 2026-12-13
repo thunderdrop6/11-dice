@@ -16,7 +16,7 @@ const D12 = preload("res://Scenes/Dice/D12.tscn")
 @onready var score: Label3D = %Score
 
 @export var Strength = 4
-@export var CanRoll = true
+@export var CanRoll = false
 
 @export var MaxD12 =0
 @export var MaxD8 = 0

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cyopi0bnw3cd2"]
+
+[ext_resource type="Script" uid="uid://dtv2fdvo1hugx" path="res://Code/death.gd" id="1_8acr0"]
+[ext_resource type="Shader" uid="uid://cqm6k5ysbsei5" path="res://Code/Blur.gdshader" id="2_ac5ay"]
+[ext_resource type="Texture2D" uid="uid://d143x3lmioqvw" path="res://Assets/2D/OnDesk/Dice Amount.png" id="3_ov476"]
+[ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="4_2vnvq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erv1k"]
+shader = ExtResource("2_ac5ay")
+shader_parameter/blur_amount = 2.2690001077775
+
+[node name="Win" type="Control" unique_id=1554407467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8acr0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=114963960]
+material = SubResource("ShaderMaterial_erv1k")
+layout_mode = 0
+offset_left = -122.0
+offset_top = -58.0
+offset_right = 1486.0
+offset_bottom = 810.0
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=791478172]
+layout_mode = 0
+offset_left = -122.0
+offset_top = -58.0
+offset_right = 1486.0
+offset_bottom = 810.0
+color = Color(0.23918298, 0.13285339, 0.9999998, 0.23529412)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1026136025]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 533.0
+offset_right = 568.04956
+offset_bottom = 1006.8843
+rotation = -1.5707964
+color = Color(0.17687783, 2.6086867e-05, 0.6819483, 1)
+
+[node name="ReStart" type="TextureButton" parent="." unique_id=1937382679]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 549.0
+offset_right = 602.0
+offset_bottom = 1049.0
+rotation = -1.5707964
+texture_normal = ExtResource("3_ov476")
+
+[node name="Label" type="Label" parent="ReStart" unique_id=913702930]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 57.000008
+offset_right = 561.0
+offset_bottom = 410.0
+rotation = 1.5707964
+theme_override_fonts/font = ExtResource("4_2vnvq")
+theme_override_font_sizes/font_size = 128
+text = "RePlay
+"
+
+[node name="Label" type="Label" parent="." unique_id=2070891760]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 70.0
+offset_right = 908.0
+offset_bottom = 331.0
+theme_override_fonts/font = ExtResource("4_2vnvq")
+theme_override_font_sizes/font_size = 128
+text = "YOU HAVE
+WON!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="ReStart" to="." method="_on_re_start_pressed"]

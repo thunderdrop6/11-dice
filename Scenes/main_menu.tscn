@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ccen3tib6jrg"]
+
+[ext_resource type="Shader" uid="uid://cqm6k5ysbsei5" path="res://Code/Blur.gdshader" id="1_28flt"]
+[ext_resource type="Script" uid="uid://cj7itvh87licf" path="res://Code/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://d143x3lmioqvw" path="res://Assets/2D/OnDesk/Dice Amount.png" id="2_1ehe0"]
+[ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="3_ce3w2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erv1k"]
+shader = ExtResource("1_28flt")
+shader_parameter/blur_amount = 2.2690001077775
+
+[node name="Main Menu" type="Control" unique_id=1554407467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ce3w2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=114963960]
+material = SubResource("ShaderMaterial_erv1k")
+layout_mode = 0
+offset_left = -122.0
+offset_top = -58.0
+offset_right = 1486.0
+offset_bottom = 810.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1026136025]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 533.0
+offset_right = 568.04956
+offset_bottom = 1006.8843
+rotation = -1.5707964
+color = Color(0.4506712, 0.057122074, 0.0649696, 1)
+
+[node name="Start" type="TextureButton" parent="." unique_id=1937382679]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 549.0
+offset_right = 602.0
+offset_bottom = 1049.0
+rotation = -1.5707964
+texture_normal = ExtResource("2_1ehe0")
+
+[node name="Label" type="Label" parent="Start" unique_id=913702930]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 102.00001
+offset_right = 452.0
+offset_bottom = 455.0
+rotation = 1.5707964
+theme_override_fonts/font = ExtResource("3_ce3w2")
+theme_override_font_sizes/font_size = 128
+text = "Start
+"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
