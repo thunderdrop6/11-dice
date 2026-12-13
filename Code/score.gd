@@ -2,7 +2,7 @@ extends Label3D
 
 @onready var board: StaticBody3D = %Board
 @onready var value: Label3D = %Value
-@onready var cash: Label3D = %Cash
+@onready var cash: Label = %Cash
 @onready var shop: Control = %Shop
 @onready var score_2: Label3D = %Score2
 @onready var dice_spots: Sprite3D = %DiceSpots
@@ -26,7 +26,7 @@ extends Label3D
 var total = 0
 var scoring = false
 func AddDice(roll : int, Adding : bool, Dice : Object):
-	if not BDiceActive.size() == 5:
+	if not BDiceActive.size() == 5 and not scoring:
 		if Adding:
 			select_dice.pitch_scale = randf_range(1.2,1.6)
 			select_dice.play()
@@ -46,7 +46,7 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 			
 			text = "".join(DiceActive)
 			Dice.add_to_group("Using")
-	if not Adding:
+	if not Adding and not scoring:
 		Dice.global_position = DiceSpots.get(BDiceActive.find(Dice))
 		DiceSpots.erase(DiceSpots.get(BDiceActive.find(Dice)))
 		DiceActive.remove_at(BDiceActive.find(Dice))

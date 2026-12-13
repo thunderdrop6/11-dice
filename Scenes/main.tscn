@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://kfi2gm2c5ueb"]
 
+[ext_resource type="Texture2D" uid="uid://d143x3lmioqvw" path="res://Assets/2D/OnDesk/Dice Amount.png" id="1_ee4r6"]
 [ext_resource type="Script" uid="uid://qoabeectnhyo" path="res://Code/Roll.gd" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://8u7gsipefb37" path="res://Scenes/shop.tscn" id="1_ynf5e"]
+[ext_resource type="Texture2D" uid="uid://uofnvkx1fwt5" path="res://Assets/2D/Dice/Icons/4 sided die icon.png" id="2_cbgmd"]
 [ext_resource type="Texture2D" uid="uid://bb4h4pk6cq4io" path="res://Assets/2D/OnDesk/Hand.png" id="2_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="2_kry3j"]
+[ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="3_1w6v2"]
 [ext_resource type="Script" uid="uid://c6cwac55y4beo" path="res://Code/score.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://ysr6squre78t" path="res://Assets/2D/OnDesk/Boarder.png" id="4_kry3j"]
+[ext_resource type="Texture2D" uid="uid://cmfnkoms4deov" path="res://Assets/2D/Dice/Icons/D8 icon.png" id="4_ueoa1"]
+[ext_resource type="Texture2D" uid="uid://cs3e7v7la7hm6" path="res://Assets/2D/Dice/Icons/D12 icon.png" id="5_6vcvc"]
 [ext_resource type="Texture2D" uid="uid://3qmk5y6ft356" path="res://Assets/2D/OnDesk/Dial.png" id="5_21xkr"]
 [ext_resource type="Texture2D" uid="uid://di117moie305o" path="res://Assets/2D/OnDesk/pin.png" id="6_6bp64"]
 [ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="7_344ge"]
@@ -21,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://b030jo11m3b1r" path="res://Assets/SFX/Dice/DiceShaking.mp3" id="15_wsu2k"]
 [ext_resource type="AudioStream" uid="uid://cbin383cox4r8" path="res://Assets/SFX/Dice/DiceRoll.wav" id="16_k12tt"]
 [ext_resource type="AudioStream" uid="uid://cq287omq0rhpb" path="res://Assets/SFX/Scoring/Collect.wav" id="18_pdsj5"]
+[ext_resource type="AudioStream" uid="uid://blk74s36d77ni" path="res://Assets/SFX/song.mp3" id="27_1w6v2"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -38,6 +44,62 @@ uv1_offset = Vector3(0.13, -0.105, 0)
 size = Vector3(20, 0.5, 10)
 
 [node name="Main" type="Node3D" unique_id=1702879784]
+
+[node name="DiceAmout" type="Sprite3D" parent="." unique_id=1758159914]
+transform = Transform3D(0.59999985, 0, 0, 0, 0.081429295, 0.5944485, 0, -0.5944485, 0.081429295, 3.6204727, 0.58741975, 1.4338187)
+texture = ExtResource("1_ee4r6")
+
+[node name="D4" type="Sprite3D" parent="DiceAmout" unique_id=1834702927]
+transform = Transform3D(0.29999998, -1.4901161e-08, 9.313226e-10, 0, 0.3, 7.450581e-09, -9.313226e-10, -7.450581e-09, 0.2999999, 0.02844572, 1.7656113, -0.15386677)
+texture = ExtResource("2_cbgmd")
+
+[node name="D4Amount" type="Label3D" parent="DiceAmout/D4" unique_id=968928254]
+unique_name_in_owner = true
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.50354, -0.36437178, 0.40283966)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D6" type="Sprite3D" parent="DiceAmout" unique_id=596406034]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, -0.21267939, 0.30206192, -0.15386677)
+texture = ExtResource("3_1w6v2")
+
+[node name="D6Amount" type="Label3D" parent="DiceAmout/D6" unique_id=2120390482]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 5.684342e-14, 0, -5.684342e-14, 2.25, 1.7304688, 0.67820644, 0.30212975)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D8" type="Sprite3D" parent="DiceAmout" unique_id=425439900]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, 0.056708336, -0.8352213, -0.15386677)
+texture = ExtResource("4_ueoa1")
+
+[node name="D8Amount" type="Label3D" parent="DiceAmout/D8" unique_id=1787244364]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 1.2789769e-13, 0, -1.2789769e-13, 2.25, 1.0570011, 0.6337762, 0.30212975)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
+[node name="D12" type="Sprite3D" parent="DiceAmout" unique_id=364237120]
+transform = Transform3D(0.39999995, 0, 9.313226e-10, 0, 0.39999995, 7.450581e-09, -9.313226e-10, -1.4901161e-08, 0.39999983, 0.090750694, -1.6257437, -0.15386677)
+texture = ExtResource("5_6vcvc")
+
+[node name="D12Amount" type="Label3D" parent="DiceAmout/D12" unique_id=1440194971]
+unique_name_in_owner = true
+transform = Transform3D(2.25, 0, 0, 0, 2.25, 1.7763568e-13, 0, -1.7763568e-13, 2.25, 0.97189426, -0.10506153, 0.3021295)
+outline_modulate = Color(1, 1, 1, 1)
+text = "x0"
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1828076743]
 environment = SubResource("Environment_g4v7s")
@@ -271,12 +333,6 @@ font = ExtResource("9_hptm8")
 font_size = 64
 outline_size = 3
 
-[node name="Cash" type="Label3D" parent="." unique_id=960050054]
-unique_name_in_owner = true
-transform = Transform3D(2, 0, 0, 0, 0.53688437, 1.9265916, 0, -1.9265916, 0.53688437, -2.6156464, 1.6635745, -0.98584247)
-font = ExtResource("9_hptm8")
-font_size = 64
-
 [node name="SFX" type="Node" parent="." unique_id=2066897971]
 
 [node name="EndScore" type="AudioStreamPlayer" parent="SFX" unique_id=1766823310]
@@ -307,5 +363,20 @@ wait_time = 0.3
 unique_name_in_owner = true
 stream = ExtResource("16_k12tt")
 pitch_scale = 0.9
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=1310137155]
+stream = ExtResource("27_1w6v2")
+volume_db = 0.125
+autoplay = true
+
+[node name="Cash" type="Label" parent="." unique_id=162390396]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 29.0
+offset_right = 232.0
+offset_bottom = 168.0
+theme_override_fonts/font = ExtResource("9_hptm8")
+theme_override_font_sizes/font_size = 100
+text = "$20"
 
 [connection signal="timeout" from="SFX/ShakeDice/DiceEnd" to="Board" method="_on_dice_end_timeout"]

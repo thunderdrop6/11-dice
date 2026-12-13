@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cdyngtu5achw" path="res://Code/shop.gd" id="1_2shtd"]
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
-[ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="4_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="4_k6jq0"]
+[ext_resource type="Texture2D" uid="uid://bokwl6cb1kvw2" path="res://Assets/2D/Computer/Exit.png" id="4_ow1eo"]
+[ext_resource type="Texture2D" uid="uid://cb8acsb86qg2h" path="res://Assets/2D/Computer/Button.png" id="4_tyrku"]
 [ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="5_k6jq0"]
 [ext_resource type="Texture2D" uid="uid://uofnvkx1fwt5" path="res://Assets/2D/Dice/Icons/4 sided die icon.png" id="6_3ps1r"]
 [ext_resource type="Texture2D" uid="uid://cmfnkoms4deov" path="res://Assets/2D/Dice/Icons/D8 icon.png" id="7_s8dlv"]
 [ext_resource type="Texture2D" uid="uid://cs3e7v7la7hm6" path="res://Assets/2D/Dice/Icons/D12 icon.png" id="8_tyrku"]
+[ext_resource type="Texture2D" uid="uid://1moo01cy2t6g" path="res://Assets/2D/Computer/Dice logo.png" id="10_5xp22"]
+[ext_resource type="FontFile" uid="uid://bcblfrh5apgo" path="res://Assets/Fonts/digital-7.ttf" id="11_ow1eo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5xp22"]
+line_spacing = -30.0
+font_size = 128
+font_color = Color(0.30980393, 0.972549, 0.23137255, 1)
 
 [node name="Shop" type="Control" unique_id=597179133]
 layout_mode = 3
@@ -20,11 +28,16 @@ script = ExtResource("1_2shtd")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1732283026]
 layout_mode = 0
-offset_left = 384.0
-offset_top = 31.0
-offset_right = 1142.0
-offset_bottom = 676.0
-color = Color(0, 0, 0, 1)
+offset_left = 292.0
+offset_top = 22.0
+offset_right = 959.0
+offset_bottom = 693.0
+color = Color(0, 0.03137255, 0.023529412, 1)
+
+[node name="Border" type="Sprite2D" parent="ColorRect" unique_id=1184794671]
+position = Vector2(331, 333.00003)
+scale = Vector2(7.754339, 7.754339)
+texture = ExtResource("4_tyrku")
 
 [node name="money" type="Label" parent="." unique_id=191382012]
 unique_name_in_owner = true
@@ -100,114 +113,169 @@ texture_normal = ExtResource("2_io27d")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
 layout_mode = 0
-offset_left = 354.00003
-offset_top = 499.0
-offset_right = 1354.0
-offset_bottom = 1248.0
-scale = Vector2(0.25118604, 0.25118604)
-texture_normal = ExtResource("4_fdj0q")
+offset_left = 312.0
+offset_top = 524.0
+offset_right = 547.0
+offset_bottom = 735.0
+scale = Vector2(0.82555, 0.66555125)
+texture_normal = ExtResource("4_ow1eo")
 
-[node name="Label" type="Label" parent="Exit" unique_id=2003057515]
+[node name="Label2" type="Label" parent="Exit" unique_id=2003057515]
 layout_mode = 0
-offset_left = 274.0
-offset_top = 136.0
-offset_right = 3594.0
-offset_bottom = 2156.0
-scale = Vector2(0.2369817, 0.2369817)
+offset_left = 54.509155
+offset_top = 49.582947
+offset_right = 3374.5093
+offset_bottom = 2069.583
+scale = Vector2(0.086865105, 0.100160785)
+theme_override_fonts/font = ExtResource("11_ow1eo")
 theme_override_font_sizes/font_size = 1000
 text = "Exit"
 
-[node name="D4Buy" type="TextureButton" parent="." unique_id=755966755]
+[node name="Dice" type="Control" parent="." unique_id=181159708]
+anchors_preset = 0
+offset_left = 732.0
+offset_top = 459.0
+offset_right = 772.0
+offset_bottom = 499.0
+scale = Vector2(0.7725084, 0.7725084)
+
+[node name="D4Buy" type="TextureButton" parent="Dice" unique_id=755966755]
 layout_mode = 0
-offset_left = 784.00006
-offset_top = 91.0
-offset_right = 921.00006
-offset_bottom = 289.0
-scale = Vector2(0.7, 0.7)
-texture_normal = ExtResource("6_3ps1r")
-ignore_texture_size = true
+offset_left = -223.0
+offset_top = -222.0
+offset_right = -123.0
+offset_bottom = -122.0
+scale = Vector2(2.1085565, 2.1085565)
+texture_normal = ExtResource("4_tyrku")
 stretch_mode = 3
 
-[node name="D4Price" type="Label" parent="D4Buy" unique_id=1925226479]
+[node name="D4Price" type="Label" parent="Dice/D4Buy" unique_id=1925226479]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -55.71441
-offset_top = 225.71428
-offset_right = 61.28559
-offset_bottom = 318.71432
-scale = Vector2(1.4, 1.4)
+offset_left = 11.8564625
+offset_top = 63.13631
+offset_right = 128.85648
+offset_bottom = 156.13635
+scale = Vector2(0.37489027, 0.37489027)
 theme_override_fonts/font = ExtResource("5_k6jq0")
 theme_override_font_sizes/font_size = 68
 text = "$3"
 
-[node name="D6Buy" type="TextureButton" parent="." unique_id=1562055048]
+[node name="4SidedDieIcon" type="Sprite2D" parent="Dice/D4Buy" unique_id=544148313]
+position = Vector2(71.85649, 39.6069)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_3ps1r")
+
+[node name="D6Buy" type="TextureButton" parent="Dice" unique_id=1562055048]
 layout_mode = 0
-offset_left = 930.0
-offset_top = 47.0
-offset_right = 1108.0
-offset_bottom = 372.0
-texture_normal = ExtResource("4_k6jq0")
-ignore_texture_size = true
+offset_left = 2.0
+offset_top = -222.0
+offset_right = 102.0
+offset_bottom = -122.0
+scale = Vector2(2.1085565, 2.1085565)
+texture_normal = ExtResource("4_tyrku")
 stretch_mode = 3
 
-[node name="D6Price" type="Label" parent="D6Buy" unique_id=73423411]
+[node name="D6Price" type="Label" parent="Dice/D6Buy" unique_id=73423411]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 31.0
-offset_top = 195.99998
-offset_right = 148.0
-offset_bottom = 289.0
+offset_left = 13.279209
+offset_top = 59.28225
+offset_right = 130.27922
+offset_bottom = 152.28226
+scale = Vector2(0.40223905, 0.40223905)
 theme_override_fonts/font = ExtResource("5_k6jq0")
 theme_override_font_sizes/font_size = 68
 text = "$3"
 
-[node name="D8Buy" type="TextureButton" parent="." unique_id=1735212906]
+[node name="4SidedDieIcon2" type="Sprite2D" parent="Dice/D6Buy/D6Price" unique_id=1260433565]
+position = Vector2(127.22907, -20.47365)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_k6jq0")
+
+[node name="D8Buy" type="TextureButton" parent="Dice" unique_id=1735212906]
 layout_mode = 0
-offset_left = 785.0
-offset_top = 330.0
-offset_right = 963.0
-offset_bottom = 655.0
-texture_normal = ExtResource("7_s8dlv")
-ignore_texture_size = true
+offset_left = -223.0
+offset_top = 3.0
+offset_right = -123.0
+offset_bottom = 103.0
+scale = Vector2(2.1085565, 2.1085565)
+texture_normal = ExtResource("4_tyrku")
 stretch_mode = 3
 
-[node name="D8Price" type="Label" parent="D8Buy" unique_id=2099787673]
+[node name="D8Price" type="Label" parent="Dice/D8Buy" unique_id=2099787673]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -34.0
-offset_top = 219.99998
-offset_right = 83.0
-offset_bottom = 313.0
+offset_left = 12.804947
+offset_top = 62.012825
+offset_right = 129.80495
+offset_bottom = 155.01282
+scale = Vector2(0.40698412, 0.40698412)
 theme_override_fonts/font = ExtResource("5_k6jq0")
 theme_override_font_sizes/font_size = 68
 text = "$3"
 
-[node name="D12Buy" type="TextureButton" parent="." unique_id=1632964985]
+[node name="4SidedDieIcon2" type="Sprite2D" parent="Dice/D8Buy" unique_id=1812367737]
+position = Vector2(82.80496, 53.1893)
+scale = Vector2(0.22788516, 0.22788516)
+texture = ExtResource("7_s8dlv")
+
+[node name="D12Buy" type="TextureButton" parent="Dice" unique_id=1632964985]
 layout_mode = 0
-offset_left = 999.0
-offset_top = 262.0
-offset_right = 1177.0
-offset_bottom = 587.0
-texture_normal = ExtResource("8_tyrku")
-ignore_texture_size = true
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 102.0
+offset_bottom = 103.0
+scale = Vector2(2.1085565, 2.1085565)
+texture_normal = ExtResource("4_tyrku")
 stretch_mode = 3
 
-[node name="D12Price" type="Label" parent="D12Buy" unique_id=165970146]
+[node name="D12Price" type="Label" parent="Dice/D12Buy" unique_id=165970146]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -30.0
-offset_top = 272.0
-offset_right = 87.0
-offset_bottom = 365.0
+offset_left = 11.629227
+offset_top = 62.306366
+offset_right = 128.62923
+offset_bottom = 155.30637
+scale = Vector2(0.4368049, 0.4368049)
 theme_override_fonts/font = ExtResource("5_k6jq0")
 theme_override_font_sizes/font_size = 68
 text = "$3"
+
+[node name="4SidedDieIcon2" type="Sprite2D" parent="Dice/D12Buy" unique_id=529051061]
+position = Vector2(83.39389, 34.071037)
+scale = Vector2(0.29062656, 0.29062656)
+texture = ExtResource("8_tyrku")
+
+[node name="Dice2" type="Sprite2D" parent="Dice" unique_id=1904517945]
+position = Vector2(-6, -14)
+scale = Vector2(6, 6)
+texture = ExtResource("4_tyrku")
+
+[node name="DiceLogo" type="Sprite2D" parent="Dice" unique_id=190360195]
+position = Vector2(18.12278, -355.9832)
+scale = Vector2(0.37579057, 0.37579057)
+texture = ExtResource("10_5xp22")
+
+[node name="Label" type="Label" parent="." unique_id=1183168534]
+layout_mode = 0
+offset_left = 321.0
+offset_top = 38.0
+offset_right = 365.0
+offset_bottom = 925.0
+scale = Vector2(1.2090328, 1.2090328)
+theme_override_colors/font_color = Color(0.30980393, 0.9764706, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("11_ow1eo")
+theme_override_font_sizes/font_size = 128
+text = "SHOP"
+label_settings = SubResource("LabelSettings_5xp22")
+autowrap_mode = 1
 
 [connection signal="pressed" from="money/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
 [connection signal="pressed" from="money/Candy" to="." method="_on_texture_button_3_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="D4Buy" to="." method="_on_d_4_buy_pressed"]
-[connection signal="pressed" from="D6Buy" to="." method="_on_d_6_buy_pressed"]
-[connection signal="pressed" from="D8Buy" to="." method="_on_d_8_buy_pressed"]
-[connection signal="pressed" from="D12Buy" to="." method="_on_d_12_buy_pressed"]
+[connection signal="pressed" from="Dice/D4Buy" to="." method="_on_d_4_buy_pressed"]
+[connection signal="pressed" from="Dice/D6Buy" to="." method="_on_d_6_buy_pressed"]
+[connection signal="pressed" from="Dice/D8Buy" to="." method="_on_d_8_buy_pressed"]
+[connection signal="pressed" from="Dice/D12Buy" to="." method="_on_d_12_buy_pressed"]
