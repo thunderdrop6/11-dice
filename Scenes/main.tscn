@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="15_h1bgf"]
 [ext_resource type="AudioStream" uid="uid://b030jo11m3b1r" path="res://Assets/SFX/Dice/DiceShaking.mp3" id="15_wsu2k"]
 [ext_resource type="AudioStream" uid="uid://cbin383cox4r8" path="res://Assets/SFX/Dice/DiceRoll.wav" id="16_k12tt"]
+[ext_resource type="AudioStream" uid="uid://cq287omq0rhpb" path="res://Assets/SFX/Scoring/Collect.wav" id="18_pdsj5"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
@@ -262,6 +263,14 @@ font_size = 64
 outline_size = 3
 script = ExtResource("4_jjvhh")
 
+[node name="Score2" type="Label3D" parent="Board" unique_id=1400469004]
+unique_name_in_owner = true
+transform = Transform3D(2, 0, 0, 0, 2.6226832e-07, 2, 0, -2, 2.6226832e-07, -0.13956064, 0.2849998, 0.40284032)
+outline_modulate = Color(1, 1, 1, 1)
+font = ExtResource("9_hptm8")
+font_size = 64
+outline_size = 3
+
 [node name="Cash" type="Label3D" parent="." unique_id=960050054]
 unique_name_in_owner = true
 transform = Transform3D(2, 0, 0, 0, 0.53688437, 1.9265916, 0, -1.9265916, 0.53688437, -2.6156464, 1.6635745, -0.98584247)
@@ -273,6 +282,12 @@ font_size = 64
 [node name="EndScore" type="AudioStreamPlayer" parent="SFX" unique_id=1766823310]
 unique_name_in_owner = true
 stream = ExtResource("14_jkdf5")
+volume_db = -15.935
+pitch_scale = 1.32
+
+[node name="Scored" type="AudioStreamPlayer" parent="SFX" unique_id=1197573864]
+unique_name_in_owner = true
+stream = ExtResource("18_pdsj5")
 
 [node name="SelectDice" type="AudioStreamPlayer" parent="SFX" unique_id=1131858416]
 unique_name_in_owner = true

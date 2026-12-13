@@ -18,10 +18,10 @@ const D12 = preload("res://Scenes/Dice/D12.tscn")
 @export var Strength = 4
 @export var CanRoll = true
 
-@export var MaxD12 = 2
-@export var MaxD8 = 2
-@export var MaxD6 = 2
-@export var MaxD4 = 2
+@export var MaxD12 =0
+@export var MaxD8 = 0
+@export var MaxD6 = 5
+@export var MaxD4 = 0
 
 @export var D12S = 0
 @export var D8S = 0

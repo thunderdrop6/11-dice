@@ -16,6 +16,8 @@ var D6Price = 3
 var D8Price = 3
 var D12Price = 3
 
+var MaxDice = 15
+
 func _on_texture_button_pressed() -> void:
 	if score.Money > 0: 
 		score.Money -= 1  
@@ -37,7 +39,7 @@ func _on_exit_pressed() -> void:
 
 
 func _on_d_4_buy_pressed() -> void:
-	if score.Money >= D4Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+	if score.Money >= D4Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D4Price
 		board.MaxD4 += 1
 		
@@ -46,7 +48,7 @@ func _on_d_4_buy_pressed() -> void:
 
 
 func _on_d_6_buy_pressed() -> void:
-	if score.Money >= D6Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+	if score.Money >= D6Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D6Price
 		board.MaxD6 += 1
 		
@@ -55,7 +57,7 @@ func _on_d_6_buy_pressed() -> void:
 
 
 func _on_d_8_buy_pressed() -> void:
-	if score.Money >= D8Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+	if score.Money >= D8Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D8Price
 		board.MaxD8 += 1
 		
@@ -64,7 +66,7 @@ func _on_d_8_buy_pressed() -> void:
 
 
 func _on_d_12_buy_pressed() -> void:
-	if score.Money >= D12Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+	if score.Money >= D12Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= MaxDice:
 		score.Money -= D12Price
 		board.MaxD12 += 1
 		
