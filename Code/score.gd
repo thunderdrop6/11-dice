@@ -75,6 +75,8 @@ func _process(_delta: float) -> void:
 				board.D6S -= 1
 			if BDiceActive.get(A).is_in_group("D8"):
 				board.D8S -= 1
+			if BDiceActive.get(A).is_in_group("D12"):
+				board.D12S -= 1
 			var DA = DiceActive[A]
 			Score += DA
 			if DiceActive.has(DA + 1) and DiceActive.has(DA + 2):

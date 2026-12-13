@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://xgfvy6378e4s"]
+
+[ext_resource type="Script" uid="uid://kl6nr3wpmt5v" path="res://Code/D12.gd" id="1_c2enu"]
+[ext_resource type="Texture2D" uid="uid://cp1ins4aosx1v" path="res://Assets/2D/Dice/Textures/D12Tex.png" id="2_c2enu"]
+[ext_resource type="Shader" uid="uid://eshmxkalowbk" path="res://Code/Outline.gdshader" id="3_sbm50"]
+[ext_resource type="ArrayMesh" uid="uid://cgi8l2msutops" path="res://Assets/3D/D12.obj" id="4_u0clf"]
+[ext_resource type="AudioStream" uid="uid://ducqm6lo5i3an" path="res://Assets/SFX/Dice/Hit1.mp3" id="5_1d7ig"]
+[ext_resource type="AudioStream" uid="uid://b2h4akkj5o80h" path="res://Assets/SFX/Dice/Hit2.mp3" id="6_41pib"]
+[ext_resource type="AudioStream" uid="uid://crw00t2rngjoc" path="res://Assets/SFX/Dice/Hit3.mp3" id="7_0plfi"]
+[ext_resource type="AudioStream" uid="uid://fx7p20ei5mvb" path="res://Assets/SFX/Dice/Hit4.mp3" id="8_dylwd"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0d1yh"]
+points = PackedVector3Array(0.93417233, 0.35680693, 0, 0, 0.93417233, 0.35680693, 0.57718235, 0.57718235, 0.57718235, 0.35680693, 0, 0.93417233, 0.93417233, -0.35698992, 0, 0.35680693, 0, -0.93417233, 0.57718235, 0.57718235, -0.57736534, 0, 0.93417233, -0.35698992, -0.93417233, 0.35680693, 0, -0.57736534, 0.57718235, 0.57718235, -0.35698992, 0, 0.93417233, 0, -0.93417233, 0.35680693, 0.57718235, -0.57736534, 0.57718235, 0, -0.93417233, -0.35698992, 0.57718235, -0.57736534, -0.57736534, -0.35698992, 0, -0.93417233, -0.57736534, 0.57718235, -0.57736534, -0.93417233, -0.35698992, 0, -0.57736534, -0.57736534, 0.57718235, -0.57736534, -0.57736534, -0.57736534)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pbsml"]
+render_priority = 0
+shader = ExtResource("3_sbm50")
+shader_parameter/color = Color(0.06591367, 0.017587282, 0.00089661573, 1)
+shader_parameter/size = 1.0999999977648
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbm50"]
+next_pass = SubResource("ShaderMaterial_pbsml")
+albedo_texture = ExtResource("2_c2enu")
+
+[sub_resource type="Curve" id="Curve_l5l4h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.3568282, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ely04"]
+colors = PackedColorArray(0.8911531, 0.5667802, 0.4084793, 0.36078432, 1, 1, 1, 0)
+
+[node name="D12" type="RigidBody3D" unique_id=1549339551 groups=["D12", "Dice"]]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("1_c2enu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=109999550]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_0d1yh")
+
+[node name="StillTime" type="Timer" parent="CollisionShape3D" unique_id=196587743]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="1" type="RayCast3D" parent="CollisionShape3D" unique_id=646216729]
+unique_name_in_owner = true
+transform = Transform3D(-0.73941296, -0.61642987, 0.27070788, 0.6183661, -0.78083175, -0.08902684, 0.266256, 0.10156882, 0.95853615, -0.31988087, -0.6405473, 0.002894891)
+target_position = Vector3(0, 0.2, 0)
+
+[node name="2" type="RayCast3D" parent="CollisionShape3D" unique_id=80753136]
+unique_name_in_owner = true
+transform = Transform3D(-0.69689626, -0.4184177, 0.58246255, 0.6832367, -0.6342233, 0.36186862, 0.21799919, 0.65014446, 0.727866, 0.07979928, -0.40150395, 0.63808507)
+target_position = Vector3(0, 0.2, 0.1)
+
+[node name="3" type="RayCast3D" parent="CollisionShape3D" unique_id=1787037903]
+unique_name_in_owner = true
+transform = Transform3D(0.41947448, -0.907754, -0.004879316, -0.17733362, -0.07667215, -0.9811597, 0.89027756, 0.4124366, -0.19313724, -0.57927203, -0.014199785, 0.41456378)
+target_position = Vector3(0, 0.2, 0)
+
+[node name="4" type="RayCast3D" parent="CollisionShape3D" unique_id=1157425738]
+unique_name_in_owner = true
+transform = Transform3D(0.0029964212, 0.8587821, 0.5123325, -0.7135343, -0.35711443, 0.6027756, 0.7006141, -0.36737296, 0.6117002, 0.62208843, 0.014314759, -0.4156407)
+target_position = Vector3(-0.1, 0.2, 0)
+
+[node name="5" type="RayCast3D" parent="CollisionShape3D" unique_id=704065950]
+unique_name_in_owner = true
+transform = Transform3D(-0.98267436, -0.18422794, 0.020279074, -0.17974362, 0.97396326, 0.138158, -0.045203608, 0.13211925, -0.9902027, -0.403875, 0.6423912, 0.031150812)
+target_position = Vector3(0.1, 0.2, 0)
+
+[node name="6" type="RayCast3D" parent="CollisionShape3D" unique_id=417657012]
+unique_name_in_owner = true
+transform = Transform3D(-0.5781001, -0.6744139, 0.45931056, -0.18997307, -0.43619117, -0.8795722, 0.793543, -0.5957376, 0.124041624, -0.6015187, 0.021082088, -0.39391783)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="7" type="RayCast3D" parent="CollisionShape3D" unique_id=1376454892]
+unique_name_in_owner = true
+transform = Transform3D(0.16848776, 0.5524475, 0.8163417, 0.83618265, 0.35841516, -0.41513503, -0.52192974, 0.752556, -0.40155816, -0.050460108, 0.42275187, 0.60892427)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="8" type="RayCast3D" parent="CollisionShape3D" unique_id=645310835]
+unique_name_in_owner = true
+transform = Transform3D(0.75542367, -0.22359796, -0.61590517, 0.5261637, 0.7671938, 0.36683178, 0.3904958, -0.60118043, 0.6972057, 0.020909648, 0.3900574, -0.60275185)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="9" type="RayCast3D" parent="CollisionShape3D" unique_id=2038768767]
+unique_name_in_owner = true
+transform = Transform3D(0.85892415, 0.3611561, 0.36306423, 0.18146306, -0.8776114, 0.44369984, 0.47887424, -0.31522167, -0.81933814, 0.24675074, -0.6456274, 0.10063956)
+target_position = Vector3(0.1, 0.2, 0)
+
+[node name="10" type="RayCast3D" parent="CollisionShape3D" unique_id=1169800696]
+unique_name_in_owner = true
+transform = Transform3D(-0.55974215, 0.62785304, -0.5408228, 0.024228146, 0.66476256, 0.7466617, 0.8283124, 0.40483502, -0.38730744, 0.59629756, 5.4282802e-05, 0.36829817)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="11" type="RayCast3D" parent="CollisionShape3D" unique_id=767960595]
+unique_name_in_owner = true
+transform = Transform3D(0.82454175, 0.56570876, 0.010242675, -0.46186346, 0.68341947, -0.5653496, -0.32682315, 0.46142334, 0.8247879, 0.36545658, 0.6068969, 0.0033641711)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="12" type="RayCast3D" parent="CollisionShape3D" unique_id=563636233]
+unique_name_in_owner = true
+transform = Transform3D(0.86534953, 0.096593134, 0.491772, -0.4669904, -0.20074934, 0.86117345, 0.18190645, -0.974869, -0.12861022, 0.029784035, -0.51040864, -0.5745168)
+target_position = Vector3(0, 0.2, -0.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978888235]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_sbm50")
+mesh = ExtResource("4_u0clf")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1628210312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+custom_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 0.8, 0.8)
+lifetime = 0.5
+width = 0.4
+width_curve = SubResource("Curve_l5l4h")
+color = Color(1, 1, 1, 0.21960784)
+color_gradient = SubResource("Gradient_ely04")
+
+[node name="Click1" type="AudioStreamPlayer3D" parent="." unique_id=1452914380]
+unique_name_in_owner = true
+stream = ExtResource("5_1d7ig")
+volume_db = -6.765
+
+[node name="Click2" type="AudioStreamPlayer3D" parent="." unique_id=551745682]
+unique_name_in_owner = true
+stream = ExtResource("6_41pib")
+volume_db = -6.765
+
+[node name="Click3" type="AudioStreamPlayer3D" parent="." unique_id=1073428207]
+unique_name_in_owner = true
+stream = ExtResource("7_0plfi")
+volume_db = -6.765
+
+[node name="Click4" type="AudioStreamPlayer3D" parent="." unique_id=1125549838]
+unique_name_in_owner = true
+stream = ExtResource("8_dylwd")
+volume_db = -6.765
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="CollisionShape3D/StillTime" to="." method="_on_still_time_timeout"]

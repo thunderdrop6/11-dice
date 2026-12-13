@@ -210,3 +210,4 @@ text = "$3"
 [connection signal="pressed" from="D4Buy" to="." method="_on_d_4_buy_pressed"]
 [connection signal="pressed" from="D6Buy" to="." method="_on_d_6_buy_pressed"]
 [connection signal="pressed" from="D8Buy" to="." method="_on_d_8_buy_pressed"]
+[connection signal="pressed" from="D12Buy" to="." method="_on_d_12_buy_pressed"]

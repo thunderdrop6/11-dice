@@ -9,10 +9,12 @@ extends Control
 @onready var d_6_price: Label = %D6Price
 @onready var d_4_price: Label = %D4Price
 @onready var d_8_price: Label = %D8Price
+@onready var d_12_price: Label = %D12Price
 
 var D4Price = 3
 var D6Price = 3
 var D8Price = 3
+var D12Price = 3
 
 func _on_texture_button_pressed() -> void:
 	if score.Money > 0: 
@@ -44,7 +46,7 @@ func _on_d_4_buy_pressed() -> void:
 
 
 func _on_d_6_buy_pressed() -> void:
-	if score.Money >= D6Price:
+	if score.Money >= D6Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
 		score.Money -= D6Price
 		board.MaxD6 += 1
 		
@@ -53,9 +55,18 @@ func _on_d_6_buy_pressed() -> void:
 
 
 func _on_d_8_buy_pressed() -> void:
-	if score.Money >= D8Price:
+	if score.Money >= D8Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
 		score.Money -= D8Price
 		board.MaxD8 += 1
 		
 		d_8_price.text = "$" + str(D8Price)
+		cash.text = "$" + str(score.Money)
+
+
+func _on_d_12_buy_pressed() -> void:
+	if score.Money >= D12Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+		score.Money -= D12Price
+		board.MaxD12 += 1
+		
+		d_12_price.text = "$" + str(D12Price)
 		cash.text = "$" + str(score.Money)

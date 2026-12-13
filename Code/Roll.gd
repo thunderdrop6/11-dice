@@ -3,6 +3,7 @@ extends StaticBody3D
 const D6 = preload("res://Scenes/Dice/D6.tscn")
 const D4 = preload("res://Scenes/Dice/D4.tscn")
 const D8 = preload("res://Scenes/Dice/D8.tscn")
+const D12 = preload("res://Scenes/Dice/D12.tscn")
 
 
 
@@ -17,11 +18,12 @@ const D8 = preload("res://Scenes/Dice/D8.tscn")
 @export var Strength = 4
 @export var CanRoll = true
 
-@export var MaxD12 = 0
-@export var MaxD8 = 0
-@export var MaxD6 = 5
-@export var MaxD4 = 0
+@export var MaxD12 = 2
+@export var MaxD8 = 2
+@export var MaxD6 = 2
+@export var MaxD4 = 2
 
+@export var D12S = 0
 @export var D8S = 0
 @export var D6S = 0
 @export var D4S = 0
@@ -34,6 +36,7 @@ func _ready() -> void:
 	D6S = MaxD6
 	D4S = MaxD4
 	D8S = MaxD8
+	D12S = MaxD12
 
 func _input(event: InputEvent) -> void:
 	if CanRoll:
@@ -44,13 +47,13 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_released("RollDice"):
 			hand.visible = false
 			Direction = (get_viewport().get_mouse_position() - Direction).normalized()
-			Roll(Direction, D4S, D6S, D8S)
+			Roll(Direction, D4S, D6S, D8S, D12S)
 			CanRoll = false
 			dice_end.start()
 			rolled.play()
 
 
-func Roll(ThrowDirection: Vector2, D4Amount: int, D6Amount: int, D8Amount : int):
+func Roll(ThrowDirection: Vector2, D4Amount: int, D6Amount: int, D8Amount : int, D12Amount : int):
 	if CanRoll:
 		for i in D4Amount:
 			var Dice4 = D4.instantiate()
@@ -61,6 +64,9 @@ func Roll(ThrowDirection: Vector2, D4Amount: int, D6Amount: int, D8Amount : int)
 		for i in D8Amount:
 			var Dice8 = D8.instantiate()
 			RollDice(Dice8, ThrowDirection)
+		for i in D12Amount:
+			var Dice12 = D12.instantiate()
+			RollDice(Dice12, ThrowDirection)
 		
 
 func RollDice(DiceRolled: Object, ThrowDirection: Vector2):
@@ -90,6 +96,7 @@ func NewGame():
 	D6S = MaxD6
 	D4S = MaxD4
 	D8S = MaxD8
+	D12S = MaxD12
 
 
 func _on_dice_end_timeout() -> void:
