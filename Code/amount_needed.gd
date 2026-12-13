@@ -52,22 +52,22 @@ func RoundCheck():
 		Goal = 7500
 	if Round == 6:
 		NewPoint = point6
-		Goal = 10000
+		Goal = 15000
 	if Round == 7:
 		NewPoint = point7
-		Goal = 20000
+		Goal = 30000
 	if Round == 8:
 		NewPoint = point8
-		Goal = 35000
+		Goal = 45000
 	if Round == 9:
 		NewPoint = point9
-		Goal = 40000
+		Goal = 50000
 	if Round == 10:
 		NewPoint = point10
-		Goal = 50000
+		Goal = 60000
 	if Round == 11:
 		NewPoint = point10
-		Goal = 75000
+		Goal = 90000
 		colored_lights.light_color = Color.RED
 		spot_light_3d_2.light_color = Color.RED
 		spot_light_3d_4.light_color = Color.RED

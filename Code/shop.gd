@@ -54,10 +54,10 @@ func _on_exit_pressed() -> void:
 	amount_needed.Next()
 
 func UpdatePrice():
-	D4Price = round((pow(1.75, board.MaxD4 + 1)) * 4)
-	D6Price = round((pow(1.75, board.MaxD6 + 1)) * 5)
-	D8Price = round((pow(1.75, board.MaxD8 + 1)) * 7)
-	D12Price = round((pow(1.75, board.MaxD12 + 1)) * 9)
+	D4Price = round((pow(1.75, board.MaxD4 + 1)) * 7)
+	D6Price = round((pow(1.75, board.MaxD6 + 1)) * 8)
+	D8Price = round((pow(1.75, board.MaxD8 + 1)) * 9)
+	D12Price = round((pow(1.75, board.MaxD12 + 1)) * 11)
 	
 	d_4_price.text = "$" + str(D4Price)
 	d_6_price.text = "$" + str(D6Price)

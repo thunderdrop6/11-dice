@@ -46,7 +46,7 @@ func AddDice(roll : int, Adding : bool, Dice : Object):
 			
 			text = "".join(DiceActive)
 			Dice.add_to_group("Using")
-	if not Adding and not scoring:
+	if not Adding and (not scoring) and null != DiceSpots.get(BDiceActive.find(Dice)):
 		Dice.global_position = DiceSpots.get(BDiceActive.find(Dice))
 		DiceSpots.erase(DiceSpots.get(BDiceActive.find(Dice)))
 		DiceActive.remove_at(BDiceActive.find(Dice))
@@ -125,7 +125,7 @@ func _process(_delta: float) -> void:
 		if not board.D4S + board.D6S + board.D8S == 0:
 			board.NewRound()
 	
-	if board.D4S + board.D6S + board.D8S == 0 and Input.is_action_just_pressed("Score"):
+	if board.D4S + board.D6S + board.D8S == 0 and Input.is_action_just_pressed("Score") and not shop.visible:
 		Money += round(Score / 100)
 		score_2.text = ""
 		value.text = str(Score)
