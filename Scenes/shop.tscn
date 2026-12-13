@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://cp1b6l08hdih6" path="res://Assets/2D/Candies/Blue star candy.png" id="2_io27d"]
 [ext_resource type="Texture2D" uid="uid://daqq3o7s38g5h" path="res://Assets/2D/OnDesk/Felt.png" id="4_fdj0q"]
 [ext_resource type="Texture2D" uid="uid://dhvro0wda645a" path="res://Assets/2D/Dice/Icons/6 sided dice new icon.png" id="4_k6jq0"]
+[ext_resource type="FontFile" uid="uid://buddhoeg2rlo6" path="res://Assets/Fonts/MailartRubberstamp-Regular.otf" id="5_k6jq0"]
+[ext_resource type="Texture2D" uid="uid://uofnvkx1fwt5" path="res://Assets/2D/Dice/Icons/4 sided die icon.png" id="6_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://cmfnkoms4deov" path="res://Assets/2D/Dice/Icons/D8 icon.png" id="7_s8dlv"]
+[ext_resource type="Texture2D" uid="uid://cs3e7v7la7hm6" path="res://Assets/2D/Dice/Icons/D12 icon.png" id="8_tyrku"]
 
 [node name="Shop" type="Control" unique_id=597179133]
 layout_mode = 3
@@ -13,6 +17,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2shtd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1732283026]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 31.0
+offset_right = 1142.0
+offset_bottom = 676.0
+color = Color(0, 0, 0, 1)
 
 [node name="money" type="Label" parent="." unique_id=191382012]
 unique_name_in_owner = true
@@ -88,11 +100,11 @@ texture_normal = ExtResource("2_io27d")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=1475807310]
 layout_mode = 0
-offset_left = 362.0
-offset_top = 400.0
-offset_right = 1362.0
-offset_bottom = 1149.0
-scale = Vector2(0.5, 0.5)
+offset_left = 354.00003
+offset_top = 499.0
+offset_right = 1354.0
+offset_bottom = 1248.0
+scale = Vector2(0.25118604, 0.25118604)
 texture_normal = ExtResource("4_fdj0q")
 
 [node name="Label" type="Label" parent="Exit" unique_id=2003057515]
@@ -105,27 +117,96 @@ scale = Vector2(0.2369817, 0.2369817)
 theme_override_font_sizes/font_size = 1000
 text = "Exit"
 
+[node name="D4Buy" type="TextureButton" parent="." unique_id=755966755]
+layout_mode = 0
+offset_left = 784.00006
+offset_top = 91.0
+offset_right = 921.00006
+offset_bottom = 289.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("6_3ps1r")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="D4Price" type="Label" parent="D4Buy" unique_id=1925226479]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -55.71441
+offset_top = 225.71428
+offset_right = 61.28559
+offset_bottom = 318.71432
+scale = Vector2(1.4, 1.4)
+theme_override_fonts/font = ExtResource("5_k6jq0")
+theme_override_font_sizes/font_size = 68
+text = "$3"
+
 [node name="D6Buy" type="TextureButton" parent="." unique_id=1562055048]
 layout_mode = 0
-offset_left = 1033.0
-offset_top = 172.0
-offset_right = 1211.0
-offset_bottom = 497.0
+offset_left = 930.0
+offset_top = 47.0
+offset_right = 1108.0
+offset_bottom = 372.0
 texture_normal = ExtResource("4_k6jq0")
 ignore_texture_size = true
 stretch_mode = 3
 
-[node name="Label" type="Label" parent="D6Buy" unique_id=73423411]
+[node name="D6Price" type="Label" parent="D6Buy" unique_id=73423411]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 32.0
-offset_top = 183.99998
-offset_right = 149.0
-offset_bottom = 277.0
+offset_left = 31.0
+offset_top = 195.99998
+offset_right = 148.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("5_k6jq0")
 theme_override_font_sizes/font_size = 68
-text = "$10"
+text = "$3"
+
+[node name="D8Buy" type="TextureButton" parent="." unique_id=1735212906]
+layout_mode = 0
+offset_left = 785.0
+offset_top = 330.0
+offset_right = 963.0
+offset_bottom = 655.0
+texture_normal = ExtResource("7_s8dlv")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="D8Price" type="Label" parent="D8Buy" unique_id=2099787673]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -34.0
+offset_top = 219.99998
+offset_right = 83.0
+offset_bottom = 313.0
+theme_override_fonts/font = ExtResource("5_k6jq0")
+theme_override_font_sizes/font_size = 68
+text = "$3"
+
+[node name="D12Buy" type="TextureButton" parent="." unique_id=1632964985]
+layout_mode = 0
+offset_left = 999.0
+offset_top = 262.0
+offset_right = 1177.0
+offset_bottom = 587.0
+texture_normal = ExtResource("8_tyrku")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="D12Price" type="Label" parent="D12Buy" unique_id=165970146]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -30.0
+offset_top = 272.0
+offset_right = 87.0
+offset_bottom = 365.0
+theme_override_fonts/font = ExtResource("5_k6jq0")
+theme_override_font_sizes/font_size = 68
+text = "$3"
 
 [connection signal="pressed" from="money/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="money/TextureButton2" to="." method="_on_texture_button_2_pressed"]
 [connection signal="pressed" from="money/Candy" to="." method="_on_texture_button_3_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="D4Buy" to="." method="_on_d_4_buy_pressed"]
 [connection signal="pressed" from="D6Buy" to="." method="_on_d_6_buy_pressed"]
+[connection signal="pressed" from="D8Buy" to="." method="_on_d_8_buy_pressed"]

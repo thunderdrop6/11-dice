@@ -2,11 +2,17 @@ extends Control
 
 @onready var candy: TextureButton = %Candy
 @onready var Money: Label = %money
+
 @onready var board: StaticBody3D = %Board
 @onready var score: Label3D = %Score
 @onready var cash: Label3D = %Cash
+@onready var d_6_price: Label = %D6Price
+@onready var d_4_price: Label = %D4Price
+@onready var d_8_price: Label = %D8Price
 
+var D4Price = 3
 var D6Price = 3
+var D8Price = 3
 
 func _on_texture_button_pressed() -> void:
 	if score.Money > 0: 
@@ -28,8 +34,28 @@ func _on_exit_pressed() -> void:
 	board.NewRound()
 
 
+func _on_d_4_buy_pressed() -> void:
+	if score.Money >= D4Price and board.MaxD4 + board.MaxD6 + board.MaxD8 <= 20:
+		score.Money -= D4Price
+		board.MaxD4 += 1
+		
+		d_4_price.text = "$" + str(D4Price)
+		cash.text = "$" + str(score.Money)
+
+
 func _on_d_6_buy_pressed() -> void:
 	if score.Money >= D6Price:
 		score.Money -= D6Price
 		board.MaxD6 += 1
-		cash.text = str(score.Money)
+		
+		d_6_price.text = "$" + str(D6Price)
+		cash.text = "$" + str(score.Money)
+
+
+func _on_d_8_buy_pressed() -> void:
+	if score.Money >= D8Price:
+		score.Money -= D8Price
+		board.MaxD8 += 1
+		
+		d_8_price.text = "$" + str(D8Price)
+		cash.text = "$" + str(score.Money)
